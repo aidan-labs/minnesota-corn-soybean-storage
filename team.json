@@ -18,7 +18,18 @@
       ]
     },
     { "name": "Amr M.", "github": "AmrMo1717", "role": "operations lead" },
-    { "name": "Jonathan L.", "github": "notjahnny", "role": "finance lead" },
+    {
+      "name": "Jonathan L.",
+      "github": "notjahnny",
+      "role": "finance lead",
+      "pillar": "Deliver and Return",
+      "capability": [
+        {
+          "title": "Grain Release and Lot Traceability",
+          "url": "students/jonathan/capability/"
+        }
+      ]
+    },
     {
       "name": "Pwanori W.",
       "github": "Reyno005",
