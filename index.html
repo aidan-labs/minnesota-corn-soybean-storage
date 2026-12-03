@@ -3,50 +3,108 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Welcoming grain storage and supply-chain services for Minnesota corn and soybean farmers."
+    />
     <title>Storefront</title>
     <link rel="stylesheet" href="style.css" />
   </head>
-  <body>
-    <header>
+  <body class="storefront">
+    <header class="hero">
       <div class="wrap">
         <p class="eyebrow" id="eyebrow">OPMT 375 Supply Lab</p>
-        <h1 id="name">Loading…</h1>
-        <p class="tagline" id="tagline"></p>
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <p class="hero-kicker">A little more room for what’s next</p>
+            <h1 id="name">Loading…</h1>
+            <p class="tagline" id="tagline"></p>
+            <div class="hero-actions">
+              <a class="button button-primary" href="#how-to-order">Plan a delivery <span aria-hidden="true">→</span></a>
+              <a class="text-link" href="#capabilities">Explore what we do</a>
+            </div>
+            <p class="hero-note"><span class="status-dot" aria-hidden="true"></span> Student-run · Rooted in Minnesota agriculture</p>
+          </div>
+          <div class="hero-art">
+            <img
+              src="assets/grain-field.svg"
+              alt="Illustration of golden cornfields, a grain elevator, and a sunny Minnesota sky"
+              width="720"
+              height="540"
+            />
+            <span class="art-caption">Good grain. Thoughtful storage. Stronger connections.</span>
+          </div>
+        </div>
       </div>
     </header>
+
     <main class="wrap">
-      <section>
-        <h2>About us</h2>
-        <p id="about"></p>
+      <section class="intro-section" aria-labelledby="about-heading">
+        <div class="section-heading">
+          <p class="eyebrow">A local link in the supply chain</p>
+          <h2 id="about-heading">Here to help your harvest find its next home.</h2>
+        </div>
+        <p id="about" class="intro-copy"></p>
       </section>
-      <section>
-        <h2>What we offer</h2>
+
+      <section id="what-we-offer" aria-labelledby="offer-heading">
+        <div class="section-heading section-heading-row">
+          <div>
+            <p class="eyebrow">Our services</p>
+            <h2 id="offer-heading">What we offer</h2>
+          </div>
+          <p class="section-intro">Practical storage support for Minnesota’s corn and soybean growers.</p>
+        </div>
         <div id="catalog" class="cards"></div>
       </section>
-      <section>
-        <h2>Our capabilities</h2>
-        <div id="capabilities" class="cards"></div>
+
+      <section id="capabilities" aria-labelledby="capabilities-heading">
+        <div class="section-heading section-heading-row">
+          <div>
+            <p class="eyebrow">How we make the chain work better</p>
+            <h2 id="capabilities-heading">Our capabilities</h2>
+          </div>
+          <p class="section-intro">Explore the ideas and operating goals behind our work.</p>
+        </div>
+        <div id="capability-cards" class="cards"></div>
         <p class="links">
-          <a href="dashboard/" target="_blank" rel="noopener noreferrer"
-            >See our SCOR dashboard vs. the incumbent</a
-          >
+          <a class="text-link" href="dashboard/" target="_blank" rel="noopener noreferrer">
+            See our SCOR performance dashboard <span aria-hidden="true">→</span>
+          </a>
         </p>
       </section>
-      <section>
-        <h2>How to order</h2>
-        <p id="how"></p>
-        <p><a id="contact" class="button" href="#">Contact us</a></p>
+
+      <section id="how-to-order" class="order-panel" aria-labelledby="order-heading">
+        <div class="order-copy">
+          <p class="eyebrow">Let’s get started</p>
+          <h2 id="order-heading">Have grain to store?</h2>
+          <p id="how"></p>
+          <a id="contact" class="button button-primary" href="#">Contact our team <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="order-mark" aria-hidden="true"><span>🌾</span></div>
       </section>
-      <section>
-        <h2>Team</h2>
+
+      <section class="team-section" aria-labelledby="team-heading">
+        <div class="section-heading">
+          <p class="eyebrow">The people behind the work</p>
+          <h2 id="team-heading">Meet our team</h2>
+        </div>
         <ul id="members" class="members"></ul>
       </section>
-      <p class="err" id="err"></p>
+      <p class="err" id="err" role="alert"></p>
     </main>
+
     <footer class="wrap small">
-      Page content comes from <code>team.json</code> and
-      <code>catalog.json</code> in this repo.
+      <span class="footer-mark" aria-hidden="true">✳</span>
+      Minnesota Corn &amp; Soybean Storage · OPMT 375 Supply Lab
     </footer>
+    <script>
+      // Keep the existing renderer's capability list target in sync with this page.
+      document.addEventListener("DOMContentLoaded", () => {
+        const cards = document.getElementById("capability-cards");
+        if (cards) cards.id = "capabilities";
+      });
+    </script>
     <script src="app.js"></script>
   </body>
 </html>
