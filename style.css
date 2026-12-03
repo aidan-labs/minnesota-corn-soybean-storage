@@ -1,39 +1,25 @@
 /* ==========================================================================
-   MCSS shared stylesheet (used by index.html, dashboard/, and the capability page)
-   Zinc palette, shadcn-style components, sticky ToC sidebar. No build step.
+   MCSS shared stylesheet
+   Modern agricultural palette — forest, sage, and cool neutrals
    ========================================================================== */
 
 :root {
-  --bg: #fff;
-  --fg: #09090b;
-  --muted: #71717a;
-  --line: #e4e4e7;
-  --soft: #f4f4f5;
-  --card: #fff;
-  --bad: #dc2626;
-  --good: #16a34a;
-  --ring: rgb(9 9 11 / 0.18);
+  --bg: #293b35;
+  --fg: #f0f4f1;
+  --muted: #b2c2b8;
+  --line: #52675d;
+  --soft: #354b42;
+  --card: #3b5147;
+  --bad: #f08078;
+  --good: #8bc69a;
+  --ring: rgb(180 216 190 / 0.4);
   --topbar: 56px;
   --font:
     "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
     sans-serif;
   --mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
   --ease: cubic-bezier(0.23, 1, 0.32, 1);
-  color-scheme: light dark;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #09090b;
-    --fg: #fafafa;
-    --muted: #a1a1aa;
-    --line: #27272a;
-    --soft: #18181b;
-    --card: #09090b;
-    --bad: #f87171;
-    --good: #4ade80;
-    --ring: rgb(250 250 250 / 0.25);
-  }
+  color-scheme: dark;
 }
 
 * {
