@@ -4,77 +4,149 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Grain Release and Lot Traceability | MCSS</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono&display=swap"
+    />
     <link rel="stylesheet" href="../../../style.css" />
   </head>
   <body>
-    <main class="wrap">
-      <header>
-        <nav aria-label="Project navigation">
-          <a href="../../../">MCSS storefront</a> ·
-          <a href="../../../dashboard/">SCOR dashboard</a>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a
+          class="brand"
+          href="../../../"
+          rel="noopener noreferrer"
+          aria-label="MCSS home"
+        >
+          <span class="mark">M</span>
+          <span class="brand-name">MCSS</span>
+        </a>
+        <nav class="nav" aria-label="Primary">
+          <a href="../../../" rel="noopener noreferrer">Home</a>
+          <a href="../../../dashboard/" rel="noopener noreferrer">Dashboard</a>
+          <a href="../../../capabilities/" rel="noopener noreferrer"
+            >Capabilities</a
+          >
         </nav>
-        <p class="eyebrow">Deliver and Return</p>
-        <h1>Grain Release and Lot Traceability</h1>
-        <p class="tagline">
-          If you flag a soybean shipment, our goal is to identify the grain
-          lots that went into it within two minutes in a mock recall.
-        </p>
-      </header>
+      </div>
+    </header>
 
-      <section>
-        <h2>How grain release supports a trace</h2>
-        <p>
-          When MCSS releases your grain, staff link the outbound shipment ID
-          to the contributing grain receipts and bin transfers in a shared
-          digital log. If you or your processor flags a load, staff can look
-          up the shipment ID and see which recorded lots went into it.
-        </p>
-        <p>
-          Our Return metric, <strong>Time to Trace a Grain Lot</strong>,
-          measures the minutes from receiving a flagged shipment ID to
-          identifying the contributing lots. Staff can then check which
-          other shipments may contain grain from those same lots.
-        </p>
-      </section>
+    <details class="toc-m">
+      <summary>
+        <span class="label">On this page</span>
+        <span class="current" id="toc-current">Overview</span>
+      </summary>
+      <div class="panel"><ul id="toc-m-list"></ul></div>
+    </details>
 
-      <section>
-        <h2>Trace time and real-world evidence</h2>
-        <p>
-          MCSS has proposed a <strong>two-minute target</strong> for a mock
-          recall. The dashboard leaves the incumbent baseline blank because
-          Farmward Cooperative’s trace time is unverified.
-        </p>
-        <p>
-          Walmart worked with IBM to pilot a digital traceability system.
-          Walmart reported that tracing sliced mangoes back to their source
-          farm took <strong>6 days, 18 hours, and 26 minutes</strong> using
-          its previous process and <strong>2.2 seconds</strong> in the pilot.
-          The dashboard records that company-reported result as
-          <strong>0.0367 minutes</strong>.
-          <a href="https://stock.walmart.com/_assets/_0975b8e1d03a1919ffa8a9548857512b/walmart/db/951/9698/file/WMT-2018-GRR-Summary-for-digital.pdf#page=39">
-            Walmart 2018 Global Responsibility Report Summary, page 39
-          </a>
-        </p>
-      </section>
+    <div class="shell">
+      <aside class="toc" aria-label="On this page">
+        <p class="toc-title">On this page</p>
+        <ul id="toc"></ul>
+      </aside>
 
-      <section>
-        <h2>Keeping the records accurate</h2>
-        <p>
-          A blended load can contain grain from several receipts. A missing
-          bin transfer can leave a trace incomplete, so staff would verify
-          that every contributing lot is linked before closing the shipment
-          record and test those links in mock recalls.
-        </p>
-      </section>
+      <main id="main" class="content">
+        <header class="hero rise" id="overview" data-toc="Overview">
+          <p><span class="eyebrow">Deliver and Return</span></p>
+          <h1>Grain Release and Lot Traceability</h1>
+          <p class="lead">
+            If you flag a soybean shipment, our goal is to identify the grain
+            lots that went into it within two minutes in a mock recall.
+          </p>
+        </header>
 
-      <section>
-        <h2>Minnesota soybean production</h2>
-        <p>
-          Historical production gives MCSS a planning signal for grain-handling
-          workload, staffing, and release readiness.
-          <a href="../">Explore the Minnesota soybean production data</a>.
-        </p>
-      </section>
-    </main>
+        <section
+          class="section"
+          id="release"
+          data-toc="How grain release supports a trace"
+        >
+          <h2>How grain release supports a trace</h2>
+          <p>
+            When MCSS releases your grain, staff link the outbound shipment ID
+            to the contributing grain receipts and bin transfers in a shared
+            digital log. If you or your processor flags a load, staff can look
+            up the shipment ID and see which recorded lots went into it.
+          </p>
+          <p>
+            Our Return metric, <strong>Time to Trace a Grain Lot</strong>,
+            measures the minutes from receiving a flagged shipment ID to
+            identifying the contributing lots. Staff can then check which other
+            shipments may contain grain from those same lots.
+          </p>
+        </section>
+
+        <section
+          class="section"
+          id="evidence"
+          data-toc="Trace time and real-world evidence"
+        >
+          <h2>Trace time and real-world evidence</h2>
+          <p>
+            MCSS has proposed a <strong>two-minute target</strong> for a mock
+            recall. The dashboard leaves the incumbent baseline blank because
+            Farmward Cooperative’s trace time is unverified.
+          </p>
+          <p>
+            Walmart worked with IBM to pilot a digital traceability system.
+            Walmart reported that tracing sliced mangoes back to their source
+            farm took <strong>6 days, 18 hours, and 26 minutes</strong> using
+            its previous process and <strong>2.2 seconds</strong> in the pilot.
+            The dashboard records that company-reported result as
+            <strong>0.0367 minutes</strong>.
+            <a
+              href="https://stock.walmart.com/_assets/_0975b8e1d03a1919ffa8a9548857512b/walmart/db/951/9698/file/WMT-2018-GRR-Summary-for-digital.pdf#page=39"
+              rel="noopener noreferrer"
+            >
+              Walmart 2018 Global Responsibility Report Summary, page 39
+            </a>
+          </p>
+        </section>
+
+        <section
+          class="section"
+          id="accuracy"
+          data-toc="Keeping the records accurate"
+        >
+          <h2>Keeping the records accurate</h2>
+          <div class="callout">
+            <p>
+              A blended load can contain grain from several receipts. A missing
+              bin transfer can leave a trace incomplete, so staff would verify
+              that every contributing lot is linked before closing the shipment
+              record and test those links in mock recalls.
+            </p>
+          </div>
+        </section>
+
+        <section
+          class="section"
+          id="production"
+          data-toc="Minnesota soybean production"
+        >
+          <h2>Minnesota soybean production</h2>
+          <p>
+            Historical production gives MCSS a planning signal for
+            grain-handling workload, staffing, and release readiness.
+          </p>
+          <div class="actions">
+            <a class="btn" href="../" rel="noopener noreferrer"
+              >Explore the Minnesota soybean production data</a
+            >
+          </div>
+        </section>
+
+        <footer class="foot"></footer>
+      </main>
+    </div>
+
+    <script src="../../../site.js"></script>
+    <script>
+      if (window.MCSS) window.MCSS.initToc();
+    </script>
   </body>
 </html>

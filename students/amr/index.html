@@ -7,130 +7,79 @@
     <!-- Source: USDA NASS, Minnesota Ag News – 2023 Corn County Estimates.
        https://www.nass.usda.gov/Statistics_by_State/Minnesota/Publications/County_Estimates/2024/MN-CtyEst-Corn-02-24.pdf
        Report published February 23, 2024. Data file downloaded November 17, 2026. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono&display=swap"
+    />
+    <link rel="stylesheet" href="../../style.css" />
     <style>
-      :root {
-        color-scheme: light;
-        --ink: #171b18;
-        --muted: #68736b;
-        --line: #e3e8e3;
-        --paper: #fff;
-        --soft: #f5f8f5;
-        --green: #26734a;
-        --green2: #dcefe2;
-        --amber: #a46718;
+      /* Page-specific styles; tokens and components come from the shared style.css */
+      .hero h1 {
+        font-size: clamp(27px, 4.2vw, 40px);
       }
-      * {
-        box-sizing: border-box;
-      }
-      body {
-        margin: 0;
-        background: #f7f9f7;
-        color: var(--ink);
-        font:
-          15px/1.5 system-ui,
-          -apple-system,
-          Segoe UI,
-          sans-serif;
-      }
-      main {
-        max-width: 1050px;
-        margin: 0 auto;
-        padding: 36px 22px 52px;
-      }
-      .eyebrow {
-        font-size: 12px;
-        letter-spacing: 0.12em;
-        font-weight: 700;
-        color: var(--green);
-        text-transform: uppercase;
-        margin: 0 0 9px;
-      }
-      h1 {
-        font-size: clamp(27px, 4vw, 40px);
-        line-height: 1.12;
-        margin: 0 0 12px;
-        letter-spacing: -0.035em;
-      }
-      .intro {
-        max-width: 760px;
-        color: var(--muted);
-        margin: 0;
-      }
+
       .sourcebar {
         display: flex;
         flex-wrap: wrap;
-        gap: 8px 18px;
-        margin-top: 18px;
-        font-size: 12px;
-        color: var(--muted);
-      }
-      a {
-        color: var(--green);
-      }
-      .panel {
-        background: var(--paper);
-        border: 1px solid var(--line);
-        border-radius: 13px;
-        padding: 20px;
+        gap: 6px 18px;
         margin-top: 20px;
-        box-shadow: 0 2px 8px #152d1810;
+        color: var(--muted);
+        font-size: 12px;
       }
+
+      .card h2 {
+        margin-bottom: 4px;
+        font-size: 20px;
+      }
+
+      .sub {
+        margin: 0 0 18px;
+        color: var(--muted);
+        font-size: 13px;
+      }
+
       .filters {
         display: grid;
         grid-template-columns: 1fr 1fr;
         gap: 14px;
       }
+
       .field label {
         display: block;
-        font-size: 12px;
-        font-weight: 700;
-        color: var(--muted);
         margin-bottom: 6px;
+        color: var(--muted);
+        font-size: 12px;
+        font-weight: 500;
       }
+
       select {
         width: 100%;
-        background: #fff;
+        height: 38px;
+        padding: 0 12px;
         border: 1px solid var(--line);
         border-radius: 8px;
-        padding: 10px;
-        font: inherit;
-        color: var(--ink);
+        background: var(--card);
+        color: var(--fg);
+        font: 14px var(--font);
+        cursor: pointer;
       }
-      .metrics {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 12px;
+
+      .stat-grid {
+        margin-top: 12px;
       }
-      .metric {
-        background: var(--soft);
-        border: 1px solid var(--line);
-        border-radius: 10px;
-        padding: 15px;
+
+      .stat-value {
+        font-size: clamp(20px, 3vw, 26px);
+        overflow-wrap: anywhere;
       }
-      .metric span {
-        display: block;
-        color: var(--muted);
-        font-size: 12px;
-      }
-      .metric strong {
-        display: block;
-        font-size: clamp(20px, 3vw, 27px);
-        letter-spacing: -0.03em;
-        margin-top: 3px;
-      }
-      h2 {
-        font-size: 18px;
-        margin: 0 0 4px;
-      }
-      .sub {
-        font-size: 13px;
-        color: var(--muted);
-        margin: 0 0 17px;
-      }
+
       .chart {
         display: grid;
         gap: 10px;
       }
+
       .barrow {
         display: grid;
         grid-template-columns: 125px 1fr 105px;
@@ -138,44 +87,53 @@
         align-items: center;
         font-size: 13px;
       }
+
       .county {
         overflow: hidden;
         text-overflow: ellipsis;
         white-space: nowrap;
       }
+
       .track {
-        height: 13px;
-        border-radius: 20px;
-        background: #edf1ed;
+        height: 12px;
+        border-radius: 999px;
+        background: var(--soft);
         overflow: hidden;
       }
+
       .bar {
         height: 100%;
-        border-radius: 20px;
-        background: var(--green);
+        border-radius: 999px;
+        background: var(--fg);
+        transition: width 0.3s var(--ease);
       }
-      .value {
+
+      .bar-value {
         text-align: right;
         font-variant-numeric: tabular-nums;
-        color: #3d4941;
       }
-      .callout {
-        border-left: 3px solid var(--green);
-        background: var(--soft);
-        padding: 12px 14px;
-        border-radius: 0 8px 8px 0;
-        color: #405047;
+
+      #interpretation {
+        margin-top: 18px;
         font-size: 13px;
-        margin-top: 17px;
       }
+
+      .load-status {
+        margin-top: 14px;
+        color: var(--muted);
+        font-size: 12px;
+      }
+
       .tablewrap {
         overflow-x: auto;
       }
+
       table {
         border-collapse: collapse;
         width: 100%;
         font-size: 13px;
       }
+
       th,
       td {
         padding: 10px 9px;
@@ -183,152 +141,203 @@
         text-align: left;
         white-space: nowrap;
       }
+
+      tbody tr:last-child td {
+        border-bottom: 0;
+      }
+
       th {
         color: var(--muted);
         font-size: 11px;
-        text-transform: uppercase;
+        font-weight: 600;
         letter-spacing: 0.06em;
+        text-transform: uppercase;
       }
+
       td.num {
         text-align: right;
         font-variant-numeric: tabular-nums;
       }
-      .status {
-        font-size: 12px;
-        color: var(--muted);
-        margin-top: 13px;
-      }
-      .warning {
-        color: var(--amber);
-      }
-      .hidden {
-        display: none;
-      }
-      .foot {
-        font-size: 12px;
-        color: var(--muted);
-        margin-top: 20px;
-      }
+
       @media (max-width: 650px) {
-        main {
-          padding: 26px 14px 40px;
-        }
-        .filters,
-        .metrics {
+        .filters {
           grid-template-columns: 1fr;
         }
+
         .barrow {
           grid-template-columns: 95px 1fr 86px;
           gap: 7px;
           font-size: 12px;
         }
-        .panel {
-          padding: 15px;
-        }
       }
     </style>
   </head>
   <body>
-    <main>
-      <p class="eyebrow">
-        Minnesota Corn &amp; Soybean Storage · Operations intelligence
-      </p>
-      <h1>
-        Which Minnesota counties should MCSS evaluate first for corn storage?
-      </h1>
-      <p class="intro">
-        Compare published county-level corn-for-grain production to identify
-        areas that may merit further storage-location research. Production is
-        one demand signal, not a complete site-selection decision.
-      </p>
-      <div class="sourcebar">
-        <span>USDA NASS · Minnesota county estimates</span
-        ><span>Crop years: 2022–2023</span
-        ><span>Stored data snapshot: November 17, 2026</span>
-      </div>
+    <a class="skip" href="#main">Skip to content</a>
 
-      <section class="panel">
-        <div class="filters">
-          <div class="field">
-            <label for="year">Crop year</label
-            ><select id="year">
-              <option value="2023">2023</option>
-              <option value="2022">2022</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="county">County</label
-            ><select id="county">
-              <option value="all">All counties (ranked)</option>
-            </select>
-          </div>
-        </div>
-      </section>
-
-      <section class="panel">
-        <div class="metrics">
-          <div class="metric">
-            <span>Top published county</span><strong id="topCounty">—</strong>
-          </div>
-          <div class="metric">
-            <span>Production in top county</span
-            ><strong id="topValue">—</strong>
-          </div>
-          <div class="metric">
-            <span>Counties with published estimates</span
-            ><strong id="countyCount">—</strong>
-          </div>
-        </div>
-      </section>
-
-      <section class="panel">
-        <h2 id="chartTitle">Top counties by corn production</h2>
-        <p class="sub">
-          County production, bushels. Select a county above to isolate its
-          value.
-        </p>
-        <div id="chart" class="chart" aria-live="polite"></div>
-        <p id="interpretation" class="callout"></p>
-        <p id="status" class="status">Loading stored USDA data…</p>
-        <p id="error" class="status warning hidden"></p>
-      </section>
-
-      <section class="panel">
-        <h2>County data</h2>
-        <p class="sub">
-          Only counties with a published individual estimate are ranked. No
-          county-specific estimate is shown where USDA used a dash; the report
-          footnote explains these entries may be grouped under “Other counties”
-          or represent zero.
-        </p>
-        <div class="tablewrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Rank</th>
-                <th>County</th>
-                <th>USDA district</th>
-                <th style="text-align: right">Production (bushels)</th>
-              </tr>
-            </thead>
-            <tbody id="rows"></tbody>
-          </table>
-        </div>
-      </section>
-      <p class="foot">
-        Source:
+    <header class="topbar">
+      <div class="topbar-inner">
         <a
-          href="https://www.nass.usda.gov/Statistics_by_State/Minnesota/Publications/County_Estimates/2024/MN-CtyEst-Corn-02-24.pdf"
-          target="_blank"
-          rel="noreferrer"
-          >USDA NASS, 2023 Corn County Estimates (published February 23,
-          2024)</a
-        >. “Other counties” and Minnesota totals are aggregates, not individual
-        counties, and are excluded. This dashboard does not include soybeans,
-        facility capacity, freight costs, customer commitments, or current
-        inventories.
-      </p>
-    </main>
+          class="brand"
+          href="../../"
+          rel="noopener noreferrer"
+          aria-label="MCSS home"
+        >
+          <span class="mark">M</span>
+          <span class="brand-name">MCSS</span>
+        </a>
+        <nav class="nav" aria-label="Primary">
+          <a href="../../" rel="noopener noreferrer">Home</a>
+          <a href="../../dashboard/" rel="noopener noreferrer">Dashboard</a>
+          <a href="../../capabilities/" rel="noopener noreferrer"
+            >Capabilities</a
+          >
+        </nav>
+      </div>
+    </header>
+
+    <details class="toc-m">
+      <summary>
+        <span class="label">On this page</span>
+        <span class="current" id="toc-current">Overview</span>
+      </summary>
+      <div class="panel"><ul id="toc-m-list"></ul></div>
+    </details>
+
+    <div class="shell">
+      <aside class="toc" aria-label="On this page">
+        <p class="toc-title">On this page</p>
+        <ul id="toc"></ul>
+      </aside>
+
+      <main id="main" class="content">
+        <header class="hero rise" id="overview" data-toc="Overview">
+          <p>
+            <span class="eyebrow"
+              >Minnesota Corn &amp; Soybean Storage · Operations
+              intelligence</span
+            >
+          </p>
+          <h1>
+            Which Minnesota counties should MCSS evaluate first for corn
+            storage?
+          </h1>
+          <p class="lead">
+            Compare published county-level corn-for-grain production to identify
+            areas that may merit further storage-location research. Production
+            is one demand signal, not a complete site-selection decision.
+          </p>
+          <div class="sourcebar">
+            <span>USDA NASS · Minnesota county estimates</span
+            ><span>Crop years: 2022–2023</span
+            ><span>Stored data snapshot: November 17, 2026</span>
+          </div>
+        </header>
+
+        <section
+          class="section first"
+          id="filters-section"
+          data-toc="Filters and summary"
+        >
+          <h2 class="sr-only">Filters and summary</h2>
+          <div class="card">
+            <div class="filters">
+              <div class="field">
+                <label for="year">Crop year</label
+                ><select id="year">
+                  <option value="2023">2023</option>
+                  <option value="2022">2022</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="county">County</label
+                ><select id="county">
+                  <option value="all">All counties (ranked)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="stat-grid">
+            <div class="stat">
+              <div class="stat-label">Top published county</div>
+              <div class="stat-value" id="topCounty">—</div>
+            </div>
+            <div class="stat">
+              <div class="stat-label">Production in top county</div>
+              <div class="stat-value" id="topValue">—</div>
+            </div>
+            <div class="stat">
+              <div class="stat-label">Counties with published estimates</div>
+              <div class="stat-value" id="countyCount">—</div>
+            </div>
+          </div>
+        </section>
+
+        <section
+          class="section"
+          id="chart-section"
+          data-toc="Top counties by corn production"
+        >
+          <div class="card">
+            <h2 id="chartTitle">Top counties by corn production</h2>
+            <p class="sub">
+              County production, bushels. Select a county above to isolate its
+              value.
+            </p>
+            <div id="chart" class="chart" aria-live="polite"></div>
+            <p id="interpretation" class="callout"></p>
+            <p id="status" class="load-status">Loading stored USDA data…</p>
+            <p id="error" class="load-status warning hidden"></p>
+          </div>
+        </section>
+
+        <section class="section" id="county-data" data-toc="County data">
+          <div class="card">
+            <h2>County data</h2>
+            <p class="sub">
+              Only counties with a published individual estimate are ranked. No
+              county-specific estimate is shown where USDA used a dash; the
+              report footnote explains these entries may be grouped under “Other
+              counties” or represent zero.
+            </p>
+            <div class="tablewrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Rank</th>
+                    <th>County</th>
+                    <th>USDA district</th>
+                    <th style="text-align: right">Production (bushels)</th>
+                  </tr>
+                </thead>
+                <tbody id="rows"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" id="source" data-toc="Source">
+          <h2 class="sr-only">Source</h2>
+          <p class="note" style="margin-top: 0">
+            Source:
+            <a
+              href="https://www.nass.usda.gov/Statistics_by_State/Minnesota/Publications/County_Estimates/2024/MN-CtyEst-Corn-02-24.pdf"
+              rel="noopener noreferrer"
+              >USDA NASS, 2023 Corn County Estimates (published February 23,
+              2024)</a
+            >. “Other counties” and Minnesota totals are aggregates, not
+            individual counties, and are excluded. This dashboard does not
+            include soybeans, facility capacity, freight costs, customer
+            commitments, or current inventories.
+          </p>
+        </section>
+
+        <footer class="foot"></footer>
+      </main>
+    </div>
+
+    <script src="../../site.js"></script>
     <script>
       const DATA_FILE = "./corn-production.json";
       const number = new Intl.NumberFormat("en-US");
@@ -449,11 +458,11 @@
       <div class="barrow">
         <span class="county" title="${escapeHtml(record.county)}">${escapeHtml(record.county)}</span>
         <div class="track"><div class="bar" style="width:${((record[field] / max) * 100).toFixed(1)}%"></div></div>
-        <span class="value">${number.format(record[field])}</span>
+        <span class="bar-value">${number.format(record[field])}</span>
       </div>`,
               )
               .join("")
-          : '<p class="status">No published estimate for this county in the selected year.</p>';
+          : '<p class="load-status">No published estimate for this county in the selected year.</p>';
 
         const tableRows =
           selectedCounty === "all"
@@ -487,6 +496,7 @@
       document.getElementById("year").addEventListener("change", render);
       document.getElementById("county").addEventListener("change", render);
       loadData();
+      if (window.MCSS) window.MCSS.initToc();
     </script>
   </body>
 </html>

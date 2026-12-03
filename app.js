@@ -13,6 +13,14 @@
           "'": "&#39;",
         })[c],
     );
+  const initials = (n) =>
+    String(n || "?")
+      .trim()
+      .split(/\s+/)
+      .slice(0, 2)
+      .map((w) => w[0])
+      .join("")
+      .toUpperCase();
 
   async function load(file) {
     const r = await fetch(file + "?v=" + Date.now());
@@ -26,21 +34,18 @@
     }
   }
 
-  // NEW: turns a member's "capability" value (string, array, or {title,url}) into a list of links
-  function capabilityLinks(m) {
-    const list = [].concat(m.capability || []);
-    return list
-      .map((c) =>
-        typeof c === "string"
-          ? { url: c, title: `${m.name}'s capability page` }
-          : {
-              url: c && c.url,
-              title: (c && c.title) || `${m.name}'s capability page`,
-            },
-      )
-      .filter((c) => c.url)
-      .map((c) => ({ ...c, pillar: m.pillar || m.role || "", owner: m.name }));
-  }
+  // "Contact us" opens a new Issue on this repo. Set first so it works even if
+  // loading fails. Falls back to the registered repo when the page isn't served
+  // from github.io (e.g. a local preview), so the button never disappears.
+  const host = location.hostname.match(/^([^.]+)\.github\.io$/);
+  const repo = location.pathname.split("/").filter(Boolean)[0];
+  const repoURL =
+    host && repo
+      ? `https://github.com/${host[1]}/${repo}`
+      : "https://github.com/aidan-labs/minnesota-corn-soybean-storage";
+  [$("contact"), $("contact-hero")].forEach((a) => {
+    if (a) a.href = repoURL + "/issues/new/choose";
+  });
 
   try {
     const [team, catalog] = await Promise.all([
@@ -57,7 +62,7 @@
     ]
       .filter(Boolean)
       .join(" · ");
-    $("about").textContent = team.about || "";
+    $("about-text").textContent = team.about || "";
     $("how").textContent = team.how_to_order || "";
 
     const items = (catalog && catalog.items) || [];
@@ -69,46 +74,35 @@
             );
             return `<article class="card"><h3>${esc(it.name)}</h3><p>${esc(it.description)}</p>${
               extra.length
-                ? `<dl>${extra.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(typeof v === "object" ? JSON.stringify(v) : v)}</dd>`).join("")}</dl>`
+                ? `<dl>${extra.map(([k, v]) => `<dt>${esc(String(k).replace(/_/g, " "))}</dt><dd>${esc(typeof v === "object" ? JSON.stringify(v) : v)}</dd>`).join("")}</dl>`
                 : ""
             }</article>`;
           })
           .join("")
       : '<p class="muted">Nothing listed yet.</p>';
 
-    // NEW: one card per capability page, collected from every team member
-    const caps = (team.members || []).flatMap(capabilityLinks);
-    $("capabilities").innerHTML = caps.length
-      ? caps
-          .map(
-            (c) =>
-              `<article class="card">${
-                c.pillar ? `<p class="eyebrow">${esc(c.pillar)}</p>` : ""
-              }<h3><a href="${esc(c.url)}" target="_blank" rel="noopener noreferrer">${esc(c.title)}</a></h3><p class="muted">By ${esc(c.owner)}</p></article>`,
-          )
-          .join("")
-      : '<p class="muted">Capability pages coming soon.</p>';
+    // One card per team member's capability (same renderer as the Capabilities page)
+    $("capabilities").innerHTML =
+      window.MCSS.capabilityCards(team) ||
+      '<p class="muted">Capability pages coming soon.</p>';
 
     $("members").innerHTML = (team.members || [])
       .map(
         (m) =>
-          `<li><b>${esc(m.name)}</b>${m.role ? ` · ${esc(m.role)}` : ""}${
+          `<li><span class="avatar" aria-hidden="true">${esc(initials(m.name))}</span><div class="member-main"><b>${esc(m.name)}</b>${
+            m.role ? `<span>${esc(m.role)}</span>` : ""
+          }</div>${
             m.github
-              ? ` · <a href="https://github.com/${encodeURIComponent(m.github)}">@${esc(m.github)}</a>`
+              ? `<a class="member-gh" href="https://github.com/${encodeURIComponent(m.github)}">@${esc(m.github)}</a>`
               : ""
           }</li>`,
       )
       .join("");
-
-    // "Contact us" opens a new Issue on this repo
-    const host = location.hostname.match(/^([^.]+)\.github\.io$/);
-    const repo = location.pathname.split("/").filter(Boolean)[0];
-    if (host && repo)
-      $("contact").href =
-        `https://github.com/${host[1]}/${repo}/issues/new/choose`;
-    else $("contact").classList.add("hidden");
   } catch (e) {
     $("name").textContent = "Storefront not ready";
     $("err").textContent = e.message;
   }
+
+  // Build the sticky table of contents once content exists
+  if (window.MCSS) window.MCSS.initToc();
 })();

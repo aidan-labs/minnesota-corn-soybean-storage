@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Our capabilities</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono&display=swap"
+    />
+    <link rel="stylesheet" href="../style.css" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a
+          class="brand"
+          href="../"
+          rel="noopener noreferrer"
+          aria-label="MCSS home"
+        >
+          <span class="mark">M</span>
+          <span class="brand-name">MCSS</span>
+        </a>
+        <nav class="nav" aria-label="Primary">
+          <a href="../" rel="noopener noreferrer">Home</a>
+          <a href="../dashboard/" rel="noopener noreferrer">Dashboard</a>
+          <a href="./" rel="noopener noreferrer" aria-current="page"
+            >Capabilities</a
+          >
+        </nav>
+      </div>
+    </header>
+
+    <details class="toc-m">
+      <summary>
+        <span class="label">On this page</span>
+        <span class="current" id="toc-current">Overview</span>
+      </summary>
+      <div class="panel"><ul id="toc-m-list"></ul></div>
+    </details>
+
+    <div class="shell">
+      <aside class="toc" aria-label="On this page">
+        <p class="toc-title">On this page</p>
+        <ul id="toc"></ul>
+      </aside>
+
+      <main id="main" class="content">
+        <header class="hero rise" id="overview" data-toc="Overview">
+          <p><span class="eyebrow" id="eyebrow">OPMT 375 Supply Lab</span></p>
+          <h1>Our capabilities</h1>
+        </header>
+
+        <section class="section first" id="capabilities-section">
+          <div id="capabilities" class="cards"></div>
+          <div class="actions">
+            <a class="btn" href="../dashboard/" rel="noopener noreferrer"
+              >See our SCOR dashboard vs. the incumbent</a
+            >
+          </div>
+          <p class="err" id="err"></p>
+        </section>
+
+        <footer class="foot">
+          Page content comes from <code>team.json</code> in this repo.
+        </footer>
+      </main>
+    </div>
+
+    <script src="../site.js"></script>
+    <script>
+      (async function () {
+        const box = document.getElementById("capabilities");
+        try {
+          const r = await fetch("../team.json?v=" + Date.now());
+          if (!r.ok) throw new Error(`Could not load team.json (${r.status})`);
+          const team = await r.json();
+          const parts = [
+            "OPMT 375 Supply Lab",
+            team.link && `${team.link} link`,
+            team.chain && `Chain ${team.chain}`,
+          ].filter(Boolean);
+          document.getElementById("eyebrow").textContent = parts.join(" · ");
+          // "../" because this page lives one folder below team.json's relative URLs
+          box.innerHTML =
+            window.MCSS.capabilityCards(team, "../", { toc: true }) ||
+            '<p class="muted">Capability pages coming soon.</p>';
+        } catch (e) {
+          document.getElementById("err").textContent = e.message;
+        }
+        window.MCSS.initToc();
+      })();
+    </script>
+  </body>
+</html>

@@ -4,262 +4,95 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>MCSS Performance Dashboard</title>
-
-    <style>
-      :root {
-        --fg: #09090b;
-        --muted: #71717a;
-        --line: #e4e4e7;
-        --bg: #fff;
-        --bad: #dc2626;
-        --good: #18181b;
-      }
-
-      * {
-        box-sizing: border-box;
-      }
-
-      body {
-        font:
-          14px/1.5 system-ui,
-          sans-serif;
-        color: var(--fg);
-        background: var(--bg);
-        margin: 0;
-        padding: 24px;
-      }
-
-      main {
-        max-width: 720px;
-        margin: 0 auto;
-      }
-
-      h1 {
-        font-size: 22px;
-        line-height: 1.35;
-        margin: 0 0 8px;
-      }
-
-      h2 {
-        font-size: 16px;
-        margin: 0;
-      }
-
-      p {
-        margin: 0;
-        color: var(--muted);
-      }
-
-      .summary {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 10px;
-        margin-top: 16px;
-      }
-
-      .card {
-        border: 1px solid var(--line);
-        border-radius: 8px;
-        padding: 20px;
-        margin-top: 16px;
-      }
-
-      .summary .card {
-        margin-top: 0;
-        padding: 14px;
-      }
-
-      .summary-label {
-        font-size: 12px;
-        color: var(--muted);
-      }
-
-      .summary-value {
-        font-size: 20px;
-        font-weight: 600;
-        margin-top: 4px;
-      }
-
-      .section-title {
-        margin-top: 28px;
-      }
-
-      .metric-title {
-        font-size: 16px;
-        font-weight: 600;
-        line-height: 1.4;
-      }
-
-      .metric-meta {
-        font-size: 12px;
-        color: var(--muted);
-        margin-top: 4px;
-      }
-
-      .row {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        gap: 12px;
-        margin-bottom: 8px;
-      }
-
-      .pillar {
-        flex-shrink: 0;
-        border: 1px solid var(--line);
-        border-radius: 6px;
-        padding: 3px 8px;
-        font-size: 11px;
-        color: var(--muted);
-      }
-
-      .values {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 10px;
-        margin-top: 18px;
-      }
-
-      .value {
-        min-width: 0;
-        border: 1px solid var(--line);
-        border-radius: 6px;
-        padding: 12px;
-      }
-
-      .value.target {
-        border-color: var(--fg);
-      }
-
-      .value-label {
-        font-size: 12px;
-        color: var(--muted);
-        margin-bottom: 6px;
-      }
-
-      .value-number {
-        font-size: 20px;
-        font-weight: 600;
-        overflow-wrap: anywhere;
-      }
-
-      .value-unit {
-        font-size: 12px;
-        color: var(--muted);
-        font-weight: 400;
-      }
-
-      .metric-footer {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        flex-wrap: wrap;
-        gap: 8px;
-        margin-top: 16px;
-        padding-top: 12px;
-        border-top: 1px solid var(--line);
-      }
-
-      .status {
-        font-size: 12px;
-        color: var(--muted);
-      }
-
-      .status.achieved {
-        color: var(--good);
-        font-weight: 600;
-      }
-
-      .status.not-achieved {
-        color: var(--bad);
-        font-weight: 600;
-      }
-
-      .source-link {
-        color: var(--fg);
-        font-size: 12px;
-        text-decoration: underline;
-        text-underline-offset: 2px;
-      }
-
-      .vendor-note {
-        margin-top: 12px;
-        font-size: 12px;
-        color: var(--muted);
-      }
-
-      .source-date {
-        color: var(--muted);
-        font-size: 12px;
-      }
-
-      .message {
-        color: var(--muted);
-        font-size: 13px;
-      }
-
-      .warning {
-        color: var(--bad);
-        margin-top: 8px;
-      }
-
-      @media (max-width: 480px) {
-        body {
-          padding: 16px;
-        }
-
-        .summary {
-          grid-template-columns: 1fr;
-        }
-
-        .card {
-          padding: 16px;
-        }
-
-        .values {
-          gap: 6px;
-        }
-
-        .value {
-          padding: 9px;
-        }
-
-        .value-number {
-          font-size: 17px;
-        }
-      }
-    </style>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono&display=swap"
+    />
+    <link rel="stylesheet" href="../style.css" />
   </head>
 
   <body>
-    <main>
-      <h1>Minnesota Corn & Soybean Storage</h1>
-      <p>Performance Dashboard · OPMT 375 Final Project</p>
+    <a class="skip" href="#main">Skip to content</a>
 
-      <div class="summary">
-        <div class="card">
-          <div class="summary-label">Total metrics</div>
-          <div class="summary-value" id="metric-count">—</div>
-        </div>
-
-        <div class="card">
-          <div class="summary-label">SCOR pillars</div>
-          <div class="summary-value" id="pillar-count">—</div>
-        </div>
-
-        <div class="card">
-          <div class="summary-label">Targets achieved</div>
-          <div class="summary-value" id="targets-achieved">—</div>
-        </div>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a
+          class="brand"
+          href="../"
+          rel="noopener noreferrer"
+          aria-label="MCSS home"
+        >
+          <span class="mark">M</span>
+          <span class="brand-name">MCSS</span>
+        </a>
+        <nav class="nav" aria-label="Primary">
+          <a href="../" rel="noopener noreferrer">Home</a>
+          <a href="./" rel="noopener noreferrer" aria-current="page"
+            >Dashboard</a
+          >
+          <a href="../capabilities/" rel="noopener noreferrer">Capabilities</a>
+        </nav>
       </div>
+    </header>
 
-      <h2 class="section-title">Performance Metrics</h2>
+    <details class="toc-m">
+      <summary>
+        <span class="label">On this page</span>
+        <span class="current" id="toc-current">Summary</span>
+      </summary>
+      <div class="panel"><ul id="toc-m-list"></ul></div>
+    </details>
 
-      <div id="metrics">
-        <div class="card message">Loading dashboard data...</div>
-      </div>
-    </main>
+    <div class="shell">
+      <aside class="toc" aria-label="On this page">
+        <p class="toc-title">On this page</p>
+        <ul id="toc"></ul>
+      </aside>
 
+      <main id="main" class="content">
+        <header class="hero rise">
+          <p>
+            <span class="eyebrow"
+              >Performance Dashboard · OPMT 375 Final Project</span
+            >
+          </p>
+          <h1>Minnesota Corn &amp; Soybean Storage</h1>
+        </header>
+
+        <section class="section first" id="summary" data-toc="Summary">
+          <h2 class="sr-only">Summary</h2>
+          <div class="stat-grid">
+            <div class="stat">
+              <div class="stat-label">Total metrics</div>
+              <div class="stat-value" id="metric-count">—</div>
+            </div>
+            <div class="stat">
+              <div class="stat-label">SCOR pillars</div>
+              <div class="stat-value" id="pillar-count">—</div>
+            </div>
+            <div class="stat">
+              <div class="stat-label">Targets achieved</div>
+              <div class="stat-value" id="targets-achieved">—</div>
+            </div>
+          </div>
+        </section>
+
+        <section
+          class="section"
+          id="metrics-section"
+          data-toc="Performance Metrics"
+        >
+          <h2>Performance Metrics</h2>
+          <div id="metrics" class="stack">
+            <div class="card message">Loading dashboard data...</div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="../site.js"></script>
     <script>
       const CSV_PATH = "./metrics.csv";
 
@@ -362,12 +195,12 @@
         const sourceLink = /^https?:\/\//i.test(sourceURL)
           ? `<a class="source-link"
                href="${escapeHTML(sourceURL)}"
-               target="_blank"
+               
                rel="noopener noreferrer">View source</a>`
           : `<span class="source-date">Source not provided</span>`;
 
         return `
-          <div class="card">
+          <article class="card">
             <div class="row">
               <div>
                 <div class="metric-title">
@@ -420,20 +253,12 @@
 
                 ${
                   improvement !== null
-                    ? `<span class="status">
+                    ? `<span class="improvement">
                         · ${improvement.toFixed(1)}% improvement over MHP baseline
                       </span>`
                     : ""
                 }
               </div>
-
-              <p class="vendor-note">
-                <strong>Vendor claim:</strong> MHP's before and after figures
-                are company-reported results published by Microsoft, the
-                technology vendor, and have not been independently verified.
-                The 2-hour baseline is MHP's own pre-Azure process, not an
-                industry-wide benchmark. The MCSS target is a proposal.
-              </p>
 
               <div>
                 ${sourceLink}
@@ -446,7 +271,34 @@
                 }
               </div>
             </div>
-          </div>
+
+            <p class="vendor-note">
+              <strong>Vendor claim:</strong> MHP's before and after figures
+              are company-reported results published by Microsoft, the
+              technology vendor, and have not been independently verified.
+              The 2-hour baseline is MHP's own pre-Azure process, not an
+              industry-wide benchmark. The MCSS target is a proposal.
+            </p>
+          </article>
+        `;
+      }
+
+      // Fallback card for pillars that don't have their own display yet
+      function renderGeneric(metric, pillar) {
+        return `
+          <article class="card">
+            <div class="row">
+              <div class="metric-title">
+                ${escapeHTML(metric.metric || "Untitled metric")}
+              </div>
+              <span class="pillar">
+                ${escapeHTML(pillar || "OTHER")}
+              </span>
+            </div>
+            <p class="message" style="margin-top: 8px">
+              A display for this pillar has not been added yet.
+            </p>
+          </article>
         `;
       }
 
@@ -456,31 +308,13 @@
 
         if (pillar === "PLAN") {
           return renderPLAN(metric);
-        } else if (pillar === "SOURCE") {
-          // return renderSOURCE(metric);
-        } else if (pillar === "MAKE") {
-          // return renderMAKE(metric);
-        } else if (pillar === "DELIVER") {
-          // return renderDELIVER(metric);
-        } else if (pillar === "RETURN") {
-          // return renderRETURN(metric);
-        } else {
-          return `
-            <div class="card">
-              <div class="row">
-                <strong>
-                  ${escapeHTML(metric.metric || "Untitled metric")}
-                </strong>
-                <span class="pillar">
-                  ${escapeHTML(pillar || "OTHER")}
-                </span>
-              </div>
-              <p class="message">
-                A display for this pillar has not been added yet.
-              </p>
-            </div>
-          `;
         }
+        // else if (pillar === "SOURCE") return renderSOURCE(metric);
+        // else if (pillar === "MAKE") return renderMAKE(metric);
+        // else if (pillar === "DELIVER") return renderDELIVER(metric);
+        // else if (pillar === "RETURN") return renderRETURN(metric);
+
+        return renderGeneric(metric, pillar);
       }
 
       function getStatus(metric) {
@@ -579,8 +413,14 @@
             return;
           }
 
-          // Every CSV row is rendered according to its SCOR pillar
-          container.innerHTML = validMetrics.map(renderMetric).join("");
+          // Every CSV row is rendered according to its SCOR pillar.
+          // Each is wrapped so it gets an entry in the sticky table of contents.
+          container.innerHTML = validMetrics
+            .map(
+              (metric, i) =>
+                `<div id="metric-${i}" data-toc="${escapeHTML(metric.metric)}" data-toc-level="2">${renderMetric(metric)}</div>`,
+            )
+            .join("");
         } catch (error) {
           console.error("Dashboard loading error:", error);
 
@@ -590,6 +430,8 @@
               is in the same folder as this page.
             </div>
           `;
+        } finally {
+          if (window.MCSS) window.MCSS.initToc();
         }
       }
 

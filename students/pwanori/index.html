@@ -4,129 +4,232 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Minnesota Organic Corn Harvest Planning</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono&display=swap"
+    />
+    <link rel="stylesheet" href="../../style.css" />
     <style>
-      body {
-        font-family: Arial, sans-serif;
-        margin: 0;
-        background: #f3f7f0;
-        color: #24372a;
+      /* Page-specific styles; tokens and components come from the shared style.css */
+      :root {
+        --bar: #a8b89c; /* unselected chart bars (read by the chart script) */
       }
-      header {
-        background: #245b39;
-        color: white;
-        padding: 35px 20px;
-        text-align: center;
+
+      .hero h1 {
+        font-size: clamp(28px, 4.4vw, 42px);
       }
-      main {
-        max-width: 950px;
-        margin: 25px auto;
-        padding: 0 15px;
+
+      .card h2 {
+        margin-bottom: 12px;
+        font-size: 20px;
       }
-      section {
-        background: white;
-        padding: 25px;
-        border-radius: 12px;
-        margin-bottom: 20px;
-        box-shadow: 0 2px 8px #00000012;
+
+      .card h3 {
+        margin: 20px 0 6px;
+        color: var(--muted);
+        font-size: 13px;
+        font-weight: 500;
       }
-      h2 {
-        color: #245b39;
+
+      label {
+        margin-right: 8px;
+        font-weight: 500;
       }
+
       select {
-        padding: 10px;
-        border-radius: 6px;
-        font-size: 16px;
+        height: 38px;
+        padding: 0 12px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--card);
+        color: var(--fg);
+        font: 14px var(--font);
+        cursor: pointer;
       }
+
       .number {
-        font-size: 32px;
-        font-weight: bold;
-        color: #245b39;
+        font-size: 36px;
+        font-weight: 600;
+        line-height: 1.2;
+        letter-spacing: -0.03em;
       }
-      canvas {
-        width: 100%;
-        max-height: 400px;
+
+      #category {
+        margin-top: 4px;
+        color: var(--muted);
       }
-      footer {
-        text-align: center;
-        padding: 20px;
+
+      .chart-box {
+        position: relative;
+        height: 340px;
+      }
+
+      .card .note {
+        margin-top: 14px;
+      }
+
+      .card p + p {
+        margin-top: 12px;
+      }
+
+      .card a {
+        display: inline-block;
+        margin-top: 12px;
+      }
+
+      @media (max-width: 650px) {
+        .hero h1 {
+          font-size: 26px;
+        }
+
+        .chart-box {
+          height: 280px;
+        }
       }
     </style>
   </head>
   <body>
-    <header>
-      <h1>Minnesota Organic Corn Harvest Planning</h1>
-      <p>USDA Production Data & Supply Chain Decisions</p>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a
+          class="brand"
+          href="../../"
+          rel="noopener noreferrer"
+          aria-label="MCSS home"
+        >
+          <span class="mark">M</span>
+          <span class="brand-name">MCSS</span>
+        </a>
+        <nav class="nav" aria-label="Primary">
+          <a href="../../" rel="noopener noreferrer">Home</a>
+          <a href="../../dashboard/" rel="noopener noreferrer">Dashboard</a>
+          <a href="../../capabilities/" rel="noopener noreferrer"
+            >Capabilities</a
+          >
+        </nav>
+      </div>
     </header>
 
-    <main>
-      <section>
-        <h2>Our Decision Question</h2>
-        <p>
-          How has organic corn production changed in Minnesota, and how can
-          grain elevators use this information to plan storage and
-          transportation capacity?
-        </p>
-      </section>
+    <details class="toc-m">
+      <summary>
+        <span class="label">On this page</span>
+        <span class="current" id="toc-current">Overview</span>
+      </summary>
+      <div class="panel"><ul id="toc-m-list"></ul></div>
+    </details>
 
-      <section>
-        <h2>Explore Production by Year</h2>
-        <label for="year">Select a year:</label>
-        <select id="year"></select>
+    <div class="shell">
+      <aside class="toc" aria-label="On this page">
+        <p class="toc-title">On this page</p>
+        <ul id="toc"></ul>
+      </aside>
 
-        <h3>Reported Organic Corn Production</h3>
-        <div class="number" id="production"></div>
-        <p id="category"></p>
-      </section>
+      <main id="main" class="content">
+        <header class="hero rise" id="overview" data-toc="Overview">
+          <h1>Minnesota Organic Corn Harvest Planning</h1>
+          <p class="lead">USDA Production Data &amp; Supply Chain Decisions</p>
+        </header>
 
-      <section>
-        <h2>Production Trends</h2>
-        <canvas id="cornChart"></canvas>
-        <p>Choose a year above to highlight its production on the chart.</p>
-      </section>
-
-      <section>
-        <h2>What Does This Mean for Supply Chains?</h2>
-        <p>
-          Changes in corn production can affect grain elevator storage
-          requirements, truck scheduling, and transportation capacity.
-        </p>
-        <p>
-          Grain elevators can use historical production trends as one input when
-          planning future operations. However, statewide organic production
-          alone cannot predict demand at an individual elevator.
-        </p>
-      </section>
-
-      <section>
-        <h2>Data Source and Limitations</h2>
-        <p>
-          Source: USDA National Agricultural Statistics Service (NASS), Quick
-          Stats.
-        </p>
-        <p>
-          The dataset reports Minnesota organic grain corn production in
-          bushels. It contains selected years from 2008 through 2025, not every
-          year.
-        </p>
-        <p>
-          The 2008 and 2014 figures combine USDA-certified and exempt organic
-          production. Other displayed years represent USDA-certified production.
-          Values marked (D) were withheld and are excluded. These category
-          differences limit direct comparisons.
-        </p>
-        <a
-          href="https://quickstats.nass.usda.gov/"
-          target="_blank"
-          rel="noopener"
+        <section
+          class="section first"
+          id="decision"
+          data-toc="Our Decision Question"
         >
-          Visit USDA NASS Quick Stats
-        </a>
-      </section>
-    </main>
+          <h2>Our Decision Question</h2>
+          <p>
+            How has organic corn production changed in Minnesota, and how can
+            grain elevators use this information to plan storage and
+            transportation capacity?
+          </p>
+        </section>
 
-    <footer>Harvest to Screen | Minnesota Agriculture</footer>
+        <section
+          class="section"
+          id="explore"
+          data-toc="Explore Production by Year"
+        >
+          <h2>Explore Production by Year</h2>
+          <div class="card">
+            <label for="year">Select a year:</label>
+            <select id="year"></select>
 
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+            <h3>Reported Organic Corn Production</h3>
+            <div class="number" id="production"></div>
+            <p id="category"></p>
+          </div>
+        </section>
+
+        <section class="section" id="trends" data-toc="Production Trends">
+          <h2>Production Trends</h2>
+          <div class="card">
+            <div class="chart-box">
+              <canvas id="cornChart"></canvas>
+            </div>
+            <p class="note">
+              Choose a year above to highlight its production on the chart.
+            </p>
+          </div>
+        </section>
+
+        <section
+          class="section"
+          id="meaning"
+          data-toc="What Does This Mean for Supply Chains?"
+        >
+          <h2>What Does This Mean for Supply Chains?</h2>
+          <p>
+            Changes in corn production can affect grain elevator storage
+            requirements, truck scheduling, and transportation capacity.
+          </p>
+          <p>
+            Grain elevators can use historical production trends as one input
+            when planning future operations. However, statewide organic
+            production alone cannot predict demand at an individual elevator.
+          </p>
+        </section>
+
+        <section
+          class="section"
+          id="source"
+          data-toc="Data Source and Limitations"
+        >
+          <h2>Data Source and Limitations</h2>
+          <p>
+            Source: USDA National Agricultural Statistics Service (NASS), Quick
+            Stats.
+          </p>
+          <p>
+            The dataset reports Minnesota organic grain corn production in
+            bushels. It contains selected years from 2008 through 2025, not
+            every year.
+          </p>
+          <p>
+            The 2008 and 2014 figures combine USDA-certified and exempt organic
+            production. Other displayed years represent USDA-certified
+            production. Values marked (D) were withheld and are excluded. These
+            category differences limit direct comparisons.
+          </p>
+          <div class="actions">
+            <a
+              class="btn"
+              href="https://quickstats.nass.usda.gov/"
+              rel="noopener noreferrer"
+            >
+              Visit USDA NASS Quick Stats
+            </a>
+          </div>
+        </section>
+
+        <footer class="foot">Harvest to Screen | Minnesota Agriculture</footer>
+      </main>
+    </div>
+
+    <script src="../../site.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
     <script>
       // Source: USDA NASS Quick Stats.
       // Original dataset: CORN website.xlsx.
@@ -149,6 +252,16 @@
       const production = document.getElementById("production");
       const category = document.getElementById("category");
 
+      // Chart colors come from the site's CSS variables so the chart matches the page
+      const css = getComputedStyle(document.documentElement);
+      const COLOR_SELECTED = css.getPropertyValue("--fg").trim() || "#1d3a2a";
+      const COLOR_BAR = css.getPropertyValue("--bar").trim() || "#a8b89c";
+      const COLOR_TEXT = css.getPropertyValue("--muted").trim() || "#6a6a52";
+      const COLOR_GRID = css.getPropertyValue("--line").trim() || "#e5d9b4";
+      Chart.defaults.color = COLOR_TEXT;
+      Chart.defaults.borderColor = COLOR_GRID;
+      Chart.defaults.font.family = getComputedStyle(document.body).fontFamily;
+
       cornData.forEach((item) => {
         const option = document.createElement("option");
         option.value = item.year;
@@ -164,12 +277,14 @@
             {
               label: "Production (bushels)",
               data: cornData.map((item) => item.bushels),
-              backgroundColor: cornData.map(() => "#8cbb83"),
+              backgroundColor: cornData.map(() => COLOR_BAR),
+              borderRadius: 4,
             },
           ],
         },
         options: {
           responsive: true,
+          maintainAspectRatio: false,
           plugins: {
             legend: { display: true },
           },
@@ -194,7 +309,7 @@
         category.textContent = "Organic status: " + item.type;
 
         chart.data.datasets[0].backgroundColor = cornData.map((d) =>
-          d.year === selectedYear ? "#245b39" : "#8cbb83",
+          d.year === selectedYear ? COLOR_SELECTED : COLOR_BAR,
         );
 
         chart.update();
@@ -239,6 +354,8 @@
           console.error("Error loading corn data:", error);
           production.textContent = "Unable to load corn data.";
         });
+
+      if (window.MCSS) window.MCSS.initToc();
     </script>
   </body>
 </html>
