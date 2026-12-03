@@ -3569,3 +3569,2380 @@ Amazing! Now, in each, I need to add a brief note just making sure they know the
 ### Sixth Prompt Reflection
 
 It did not make it so that the link to our dashboard opened in a new tab. So I had to simply add it myself, making this commit: https://github.com/aidan-labs/minnesota-corn-soybean-storage/commit/731dbacf33efa92a019130daf50e7bcf70f7aae5
+
+## New Prompts (12-03-2026)
+
+Below are prompts I wrote in order to make the UI of the website consistent, as some teammembers had inconsistencies in the style I sent to stick to via email.
+
+For class we are supposed to make a website for our proposed business:
+
+```
+
+.
+├── app.js
+├── catalog.json
+├── company-profile.md
+├── dashboard
+│ ├── index.html
+│ └── metrics.csv
+├── index.html
+├── README.md
+├── students
+│ ├── aidan
+│ │ ├── ai-log.md
+│ │ ├── capability
+│ │ │ ├── index.html
+│ │ │ └── note-for-myself.md
+│ │ ├── data-page
+│ │ │ ├── index.html
+│ │ │ ├── README.md
+│ │ │ ├── weather-data-comments.md
+│ │ │ └── weather.json
+│ │ ├── final-project-instructions-11-28-2026.pdf
+│ │ └── plan-pillar-metric-rational.md
+│ ├── amr
+│ │ ├── ai-log.md
+│ │ ├── corn-production.json
+│ │ ├── index.html
+│ │ ├── README.md
+│ │ └── reflection.md
+│ ├── jonathan
+│ │ ├── ai-log.md
+│ │ ├── index.html
+│ │ ├── minnesota_soybean_production.csv
+│ │ ├── README.md
+│ │ └── reflection.md
+│ └── pwanori
+│ ├── ai-log.md
+│ ├── corn-data.json
+│ ├── index.html
+│ └── README.md
+├── style.css
+├── supabase
+│ └── spine.sql
+└── team.json
+
+10 directories, 33 files
+
+```
+
+It must read the two JSON files as is, as that is how we update our site! So that is a non-negotiable that cannot change. But, what can change, and your task, is the UI! This is meant for our company:
+
+```
+
+# Minnesota Corn & Soybean Storage
+
+- Live Site: https://aidan-labs.github.io/minnesota-corn-soybean-storage/
+- Registered in Class Repository: https://github.com/OPMT375/registry/blob/main/teams/minnesota-corn-soybean-storage.json
+
+## What We Do
+
+Minnesota Corn & Soybean Storage is a student-run firm in the OPMT 375 Supply Lab. We provide storage space for harvested corn and soybeans within Minnesota's agricultural supply chain. We hold grain until it is ready to move to buyers or to another step in the chain, such as a processing facility.
+
+## Why We Chose It
+
+The class agreed to focus on Minnesota's food and agricultural industry. We chose grain storage because it is a focused specialty, and existing companies already do it.
+
+**Existing Company:** Farmward Cooperative (Morgan, MN) has 3 million bushels of grain storage at its Morgan elevator and receives corn and soybeans. Source: [Nu Journal, "Phase two of Farmward Cooperative elevator expansion underway"](https://nujournal.com/news/special-sections/progress/2025/02/27/phase-two-of-farmward-cooperative-elevator-expansion-underway) (Feb 27, 2025).
+
+They say it on their website. Click here: https://farmward.net/grain/. Then expand _What crops can you help with?_.
+
+## Why Corn and Soybeans
+
+They are Minnesota's two biggest crops. In 2025 the state produced about 1.70 billion bushels of corn and 371 million bushels of soybeans ([USDA NASS state overview](https://www.nass.usda.gov/Quick_Stats/Ag_Overview/stateOverview.php?state=Minnesota)). Redwood County ranks #1 in the state for soybean production.
+
+## Our Buyer and the Chain
+
+- **Buyer:** Minnesota corn and soybean farmers who need to store harvested grain.
+- **Link Downstream of Ours:** The grain buyers and processors (elevators, crushers, ethanol plants, feed mills) that farmers release their stored grain to.
+- **What the Incumbent Costs Them:** Farmers in the same area often harvest at the same time, within about two to eight weeks, so commercial elevators get crowded. Farmers can wait in line to unload while their combines sit idle, and the local price typically drops compared with the futures price because elevators can only unload so fast ([MSU Extension](https://extension.msstate.edu/sites/default/files/publications/P4124_web.pdf)). Farmward's Morgan elevator used to be run by hand, and its CEO said it was expanded because yields, equipment size, and harvest speed keep rising ([Nu Journal, Feb 2025](https://www.nujournal.com/news/special-sections/progress/2025/02/27/phase-two-of-farmward-cooperative-elevator-expansion-underway/)).
+
+```
+
+And right now it's a pretty minimal, plan, non-pulled together website. It should be a proper website. I value websites that lots of startups make. They are sleek, modern, react and shadcn component websites. So I still want a minimal site, the only information that needs to be on it is the information that is in it now, so do not add any information, the information that is there must stay! And, on all pages there should be a proper navigation menu! I really like sticky desktop Table of Contents (ToC) sidebar UI designs. This is a desktop first website, but obviously we want it to work with all formats (mobile).
+
+This is what he expects:
+
+```
+
+# Final project starter kit
+
+Files for **Make the Case to Switch Suppliers**. Copy them into **your team's storefront repo**, not into this registry.
+
+| File in this kit                                                 | Where it goes in your team repo | Who adds it                        | When                            |
+| ---------------------------------------------------------------- | ------------------------------- | ---------------------------------- | ------------------------------- |
+| [`dashboard/metrics.csv`](dashboard/metrics.csv)                 | `dashboard/metrics.csv`         | One teammate (the header row only) | Before Checkpoint A, Mon Nov 30 |
+| [`dashboard/index.html`](dashboard/index.html)                   | `dashboard/index.html`          | One teammate                       | Before Checkpoint B, Wed Dec 2  |
+| [`students/_template/index.html`](students/_template/index.html) | `students/your-name/index.html` | **Each of you**                    | Before Checkpoint C, Wed Dec 9  |
+| [`students/_template/ai-log.md`](students/_template/ai-log.md)   | `students/your-name/ai-log.md`  | **Each of you**                    | Now, and keep it current        |
+| [`pitch/README.md`](pitch/README.md)                             | `pitch/README.md`               | One teammate                       | Before rehearsal, Tue Dec 15    |
+
+If your team already has a working dashboard that reads `metrics.csv` with these columns, keep it. You do not need this one.
+
+## How to copy a file (in the browser, no installs)
+
+1. Open the file in this kit on GitHub and click **Raw**. Select everything and copy it.
+2. In **your team repo**, click **Add file → Create new file**.
+3. In the name box, type the full path, for example `dashboard/metrics.csv`. Typing the `/` creates the folder.
+4. Paste, then **Commit changes**. If you are adding your own folder, choose **Create a new branch** and open a pull request so a teammate reviews it.
+
+## metrics.csv: one row each
+
+The header is:
+
+```
+
+pillar,owner,metric,unit,incumbent_value,our_value,target,real_company,source_url,as_of
+
+```
+
+Add **only your own row**, through your own pull request, so your commits show your work. Example:
+
+```
+
+DELIVER,Pat L.,Order fulfillment cycle time,days,6,2.5,3,Land O'Lakes,https://example.org/source,2025-06-01
+
+```
+
+- Put numbers in `incumbent_value`, `our_value` and `target` with no units (the unit goes in `unit`).
+- If a value contains a comma, wrap it in double quotes.
+- A vendor's own number counts only if you say so: add "(vendor claim)" after the company name.
+
+## Folder rules (we grade by folder)
+
+- There is **one** folder for individual work: `students/` (lowercase).
+- Name your folder with lowercase letters and dashes, no spaces: `students/pat-lee/`.
+- Your folder holds your data page, your capability page (`index.html`), and `ai-log.md`.
+- **To rename a file or move it into a folder:** open it, click the pencil, and edit the name box at the top. Typing `students/pat-lee/` in front of the name moves the file there. Then commit.
+- Delete stray empty files (for example a file named after a person instead of a folder).
+
+## Your page addresses
+
+Once GitHub Pages is on, your team's sites are at:
+
+- Home: `https://<owner>.github.io/<repo>/`
+- Dashboard: `https://<owner>.github.io/<repo>/dashboard/`
+- Your capability page: `https://<owner>.github.io/<repo>/students/your-name/`
+
+The [Supply Lab Directory](https://opmt375.github.io/registry/) checks every team's dashboard and student folders automatically, so you can see what is live.
+
+```
+
+So, but I am choosing to leave my capability page in the capability folder, so that is a non negotiable for me, Aidan, the others can stay-as is. This must be a JavaScript, CSS, HTML website, as you see. But I want the vibe of a clean, sleek, modern, clean, minimal, yet professional and just as informative, "company website" for us. The root index.html is the main page. Your task, for now, redesign the main index.html, and then dashboard/index.html, and then my capability page (Aidan). I have pasted relevant files in this message for you to reference. Return the files completed in full for each. Attached pasted is the CSS for the root index! See it below:
+
+```
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Storefront</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="wrap">
+        <p class="eyebrow" id="eyebrow">OPMT 375 Supply Lab</p>
+        <h1 id="name">Loading…</h1>
+        <p class="tagline" id="tagline"></p>
+      </div>
+    </header>
+    <main class="wrap">
+      <section>
+        <h2>About us</h2>
+        <p id="about"></p>
+      </section>
+      <section>
+        <h2>What we offer</h2>
+        <div id="catalog" class="cards"></div>
+      </section>
+      <section>
+        <h2>Our capabilities</h2>
+        <div id="capabilities" class="cards"></div>
+        <p class="links">
+          <a href="dashboard/" target="_blank" rel="noopener noreferrer"
+            >See our SCOR dashboard vs. the incumbent</a
+          >
+        </p>
+      </section>
+      <section>
+        <h2>How to order</h2>
+        <p id="how"></p>
+        <p><a id="contact" class="button" href="#">Contact us</a></p>
+      </section>
+      <section>
+        <h2>Team</h2>
+        <ul id="members" class="members"></ul>
+      </section>
+      <p class="err" id="err"></p>
+    </main>
+    <footer class="wrap small">
+      Page content comes from <code>team.json</code> and
+      <code>catalog.json</code> in this repo.
+    </footer>
+    <script src="app.js"></script>
+  </body>
+</html>
+:root {
+  --fg: #09090b;
+  --muted: #71717a;
+  --line: #e4e4e7;
+  --bg: #fff;
+  --soft: #f4f4f5;
+  --bad: #dc2626;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font:
+    14px/1.6 system-ui,
+    sans-serif;
+}
+.wrap {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+header {
+  padding: 32px 0 8px;
+}
+.eyebrow {
+  margin: 0 0 6px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+h1 {
+  margin: 8px 0 12px;
+  font-size: 30px;
+  line-height: 1.2;
+  letter-spacing: -0.04em;
+  color: var(--fg);
+}
+.tagline {
+  margin: 0 0 12px;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+section {
+  margin: 32px 0 0;
+}
+h2 {
+  margin: 0 0 12px;
+  font-size: 18px;
+  letter-spacing: -0.02em;
+  color: var(--fg);
+}
+p {
+  margin: 0 0 12px;
+}
+.cards {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+}
+.card {
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg);
+}
+.card h3 {
+  margin: 0 0 6px;
+  font-size: 14px;
+}
+.card p {
+  margin: 0;
+}
+.card .eyebrow {
+  margin-bottom: 4px;
+}
+dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 2px 10px;
+  margin: 10px 0 0;
+  font-size: 13px;
+}
+dt {
+  color: var(--muted);
+}
+dd {
+  margin: 0;
+}
+.members {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.members li {
+  padding: 8px 0;
+  border-top: 1px solid var(--line);
+}
+.members li:first-child {
+  border-top: 0;
+}
+.links {
+  margin-top: 16px;
+}
+a {
+  color: inherit;
+  text-underline-offset: 3px;
+}
+.button {
+  display: inline-block;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--fg);
+  padding: 6px 10px;
+  border-radius: 6px;
+}
+.button:hover {
+  background: var(--soft);
+}
+.hidden {
+  display: none;
+}
+.muted,
+.small {
+  color: var(--muted);
+}
+.small {
+  font-size: 12px;
+  padding-bottom: 32px;
+  margin-top: 32px;
+}
+.err {
+  color: var(--bad);
+}
+code {
+  font-size: 12px;
+}
+@media (max-width: 520px) {
+  .wrap {
+    padding: 0 16px;
+  }
+  h1 {
+    font-size: 25px;
+  }
+}
+// Renders the storefront from team.json and catalog.json
+(async function () {
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) =>
+    String(s ?? "").replace(
+      /[&<>"']/g,
+      (c) =>
+        ({
+          "&": "&amp;",
+          "<": "&lt;",
+          ">": "&gt;",
+          '"': "&quot;",
+          "'": "&#39;",
+        })[c],
+    );
+
+  async function load(file) {
+    const r = await fetch(file + "?v=" + Date.now());
+    if (!r.ok) throw new Error(`Could not load ${file} (${r.status})`);
+    try {
+      return await r.json();
+    } catch {
+      throw new Error(
+        `${file} is not valid JSON. Check for a missing comma or quote.`,
+      );
+    }
+  }
+
+  // NEW: turns a member's "capability" value (string, array, or {title,url}) into a list of links
+  function capabilityLinks(m) {
+    const list = [].concat(m.capability || []);
+    return list
+      .map((c) =>
+        typeof c === "string"
+          ? { url: c, title: `${m.name}'s capability page` }
+          : {
+              url: c && c.url,
+              title: (c && c.title) || `${m.name}'s capability page`,
+            },
+      )
+      .filter((c) => c.url)
+      .map((c) => ({ ...c, pillar: m.pillar || m.role || "", owner: m.name }));
+  }
+
+  try {
+    const [team, catalog] = await Promise.all([
+      load("team.json"),
+      load("catalog.json"),
+    ]);
+    document.title = team.name || "Storefront";
+    $("name").textContent = team.name || "Unnamed team";
+    $("tagline").textContent = team.tagline || "";
+    $("eyebrow").textContent = [
+      "OPMT 375 Supply Lab",
+      team.link && `${team.link} link`,
+      team.chain && `Chain ${team.chain}`,
+    ]
+      .filter(Boolean)
+      .join(" · ");
+    $("about").textContent = team.about || "";
+    $("how").textContent = team.how_to_order || "";
+
+    const items = (catalog && catalog.items) || [];
+    $("catalog").innerHTML = items.length
+      ? items
+          .map((it) => {
+            const extra = Object.entries(it).filter(
+              ([k]) => !["name", "description"].includes(k),
+            );
+            return `<article class="card"><h3>${esc(it.name)}</h3><p>${esc(it.description)}</p>${
+              extra.length
+                ? `<dl>${extra.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(typeof v === "object" ? JSON.stringify(v) : v)}</dd>`).join("")}</dl>`
+                : ""
+            }</article>`;
+          })
+          .join("")
+      : '<p class="muted">Nothing listed yet.</p>';
+
+    // NEW: one card per capability page, collected from every team member
+    const caps = (team.members || []).flatMap(capabilityLinks);
+    $("capabilities").innerHTML = caps.length
+      ? caps
+          .map(
+            (c) =>
+              `<article class="card">${
+                c.pillar ? `<p class="eyebrow">${esc(c.pillar)}</p>` : ""
+              }<h3><a href="${esc(c.url)}" target="_blank" rel="noopener noreferrer">${esc(c.title)}</a></h3><p class="muted">By ${esc(c.owner)}</p></article>`,
+          )
+          .join("")
+      : '<p class="muted">Capability pages coming soon.</p>';
+
+    $("members").innerHTML = (team.members || [])
+      .map(
+        (m) =>
+          `<li><b>${esc(m.name)}</b>${m.role ? ` · ${esc(m.role)}` : ""}${
+            m.github
+              ? ` · <a href="https://github.com/${encodeURIComponent(m.github)}">@${esc(m.github)}</a>`
+              : ""
+          }</li>`,
+      )
+      .join("");
+
+    // "Contact us" opens a new Issue on this repo
+    const host = location.hostname.match(/^([^.]+)\.github\.io$/);
+    const repo = location.pathname.split("/").filter(Boolean)[0];
+    if (host && repo)
+      $("contact").href =
+        `https://github.com/${host[1]}/${repo}/issues/new/choose`;
+    else $("contact").classList.add("hidden");
+  } catch (e) {
+    $("name").textContent = "Storefront not ready";
+    $("err").textContent = e.message;
+  }
+})();
+
+```
+
+And dashboard and my capability page are pasted attached.
+
+Return the files, I'll replace the code in full for each file in my project.
+
+```
+
+### Next Prompt (12-03-2026)
+
+Great! I've added those all!
+
+```
+
+.
+├── app.js
+├── assets
+│ └── grain-field.svg
+├── catalog.json
+├── company-profile.md
+├── dashboard
+│ ├── index.html
+│ └── metrics.csv
+├── index.html
+├── README.md
+├── site.js
+├── students
+│ ├── aidan
+│ │ ├── ai-log.md
+│ │ ├── capability
+│ │ │ ├── index.html
+│ │ │ └── note-for-myself.md
+│ │ ├── data-page
+│ │ │ ├── index.html
+│ │ │ ├── README.md
+│ │ │ ├── weather-data-comments.md
+│ │ │ └── weather.json
+│ │ ├── final-project-instructions-11-28-2026.pdf
+│ │ └── plan-pillar-metric-rational.md
+│ ├── amr
+│ │ ├── ai-log.md
+│ │ ├── corn-production.json
+│ │ ├── index.html
+│ │ ├── README.md
+│ │ └── reflection.md
+│ ├── jonathan
+│ │ ├── ai-log.md
+│ │ ├── capability
+│ │ │ └── index.html
+│ │ ├── index.html
+│ │ ├── minnesota_soybean_production.csv
+│ │ ├── README.md
+│ │ └── reflection.md
+│ └── pwanori
+│ ├── ai-log.md
+│ ├── capability
+│ │ └── index.html
+│ ├── capability.md
+│ ├── corn-data.json
+│ ├── index.html
+│ └── README.md
+├── style.css
+├── supabase
+│ └── spine.sql
+└── team.json
+
+13 directories, 38 files
+
+```
+
+Return my data-page!
+
+```
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Grain Delivery Forecast for Redwood County MN</title>
+    <style>
+      :root {
+        --fg: #09090b;
+        --muted: #71717a;
+        --line: #e4e4e7;
+        --bg: #fff;
+        --bad: #dc2626;
+        --good: #18181b;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        font:
+          14px/1.5 system-ui,
+          sans-serif;
+        color: var(--fg);
+        background: var(--bg);
+        margin: 0;
+        padding: 24px;
+      }
+
+      main {
+        max-width: 720px;
+        margin: 0 auto;
+      }
+
+      h1 {
+        font-size: 22px;
+        line-height: 1.35;
+        margin: 0 0 8px;
+      }
+      p {
+        margin: 0;
+        color: var(--muted);
+      }
+
+      .card {
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 20px;
+        margin-top: 16px;
+      }
+
+      .verdict {
+        font-size: 18px;
+        font-weight: 600;
+      }
+      .row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 8px;
+      }
+
+      .status {
+        font-size: 12px;
+        color: var(--muted);
+        margin-top: 8px;
+      }
+
+      .warning {
+        color: var(--bad);
+        margin-top: 8px;
+      }
+
+      input[type="range"] {
+        width: 100%;
+        accent-color: var(--fg);
+      }
+
+      .chart {
+        position: relative;
+        display: flex;
+        align-items: flex-end;
+        gap: 4px;
+        height: 160px;
+        border-bottom: 1px solid var(--line);
+        margin-top: 8px;
+      }
+
+      .col {
+        flex: 1;
+        display: flex;
+        align-items: flex-end;
+        height: 100%;
+        min-width: 0;
+      }
+
+      .bar {
+        width: 100%;
+        min-height: 2px;
+        background: var(--good);
+        border-radius: 3px 3px 0 0;
+      }
+
+      .bar.over {
+        background: var(--bad);
+      }
+
+      .line {
+        position: absolute;
+        left: 0;
+        right: 0;
+        border-top: 1px dashed var(--muted);
+        pointer-events: none;
+      }
+
+      .labels {
+        display: flex;
+        gap: 4px;
+        margin-top: 6px;
+        text-align: center;
+        font-size: 11px;
+        color: var(--muted);
+      }
+
+      .labels div {
+        flex: 1;
+        min-width: 0;
+      }
+
+      .legend {
+        display: flex;
+        gap: 16px;
+        margin-top: 12px;
+        font-size: 12px;
+        color: var(--muted);
+      }
+
+      .dot {
+        display: inline-block;
+        width: 8px;
+        height: 8px;
+        border-radius: 2px;
+        margin-right: 6px;
+      }
+
+      .delay-list {
+        margin-top: 12px;
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      button {
+        border: 1px solid var(--line);
+        background: white;
+        color: var(--fg);
+        border-radius: 6px;
+        padding: 6px 10px;
+        cursor: pointer;
+        font: inherit;
+      }
+
+      button:hover {
+        background: #f4f4f5;
+      }
+
+      @media (max-width: 480px) {
+        body {
+          padding: 16px;
+        }
+        .card {
+          padding: 16px;
+        }
+        .chart {
+          gap: 2px;
+        }
+        .labels {
+          font-size: 9px;
+        }
+      }
+    </style>
+
+  </head>
+
+  <body>
+    <main>
+      <h1>
+        Is the next 14 days good weather for grain deliveries in Redwood County,
+        or should we expect rain delays?
+      </h1>
+      <p id="today"></p>
+
+      <div class="card">
+        <div class="verdict" id="verdict">Loading forecast...</div>
+        <p id="detail"></p>
+        <p class="status" id="status">Connecting to Open-Meteo...</p>
+        <p class="warning" id="warning" hidden></p>
+      </div>
+
+      <div class="card">
+        <div class="row">
+          <label for="t">Rain delay threshold</label>
+          <strong id="tval">0.10 in</strong>
+        </div>
+        <input id="t" type="range" min="0" max="0.6" step="0.01" value="0.10" />
+        <p style="font-size: 12px">
+          A day with more rain than this counts as a potential delay day.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="row"><strong>Daily rainfall (inches)</strong></div>
+        <div class="chart" id="chart"></div>
+        <div class="labels" id="labels"></div>
+        <div class="legend">
+          <span
+            ><span class="dot" style="background: var(--good)"></span>Good
+            day</span
+          >
+          <span
+            ><span class="dot" style="background: var(--bad)"></span>Above
+            threshold</span
+          >
+        </div>
+        <div class="delay-list" id="delays"></div>
+      </div>
+    </main>
+
+    <script>
+      const API =
+        "https://api.open-meteo.com/v1/forecast?latitude=44.54&longitude=-95.12&daily=precipitation_sum,temperature_2m_max,temperature_2m_min&forecast_days=14&timezone=America%2FChicago&precipitation_unit=inch&temperature_unit=fahrenheit";
+
+      const TIME_ZONE = "America/Chicago";
+      const DOWNLOAD_DATE = "2026-11-12";
+      const CHART_TOP = 0.6;
+
+      const slider = document.getElementById("t");
+
+      // ME: Stores the weather data while the page is running
+      let weather = null;
+
+      function todayInCentral() {
+        return new Intl.DateTimeFormat("en-CA", {
+          timeZone: TIME_ZONE,
+          year: "numeric",
+          month: "2-digit",
+          day: "2-digit",
+        }).format(new Date());
+      }
+
+      function formatDate(day) {
+        return new Date(day + "T12:00:00").toLocaleDateString("en-US", {
+          timeZone: TIME_ZONE,
+          month: "short",
+          day: "numeric",
+        });
+      }
+
+      function validate(data) {
+        const d = data?.daily;
+
+        if (
+          !d ||
+          !Array.isArray(d.time) ||
+          !Array.isArray(d.precipitation_sum) ||
+          !Array.isArray(d.temperature_2m_max) ||
+          !Array.isArray(d.temperature_2m_min)
+        ) {
+          throw new Error("Missing daily weather fields.");
+        }
+
+        const length = d.time.length;
+
+        if (
+          length !== 14 ||
+          d.precipitation_sum.length !== length ||
+          d.temperature_2m_max.length !== length ||
+          d.temperature_2m_min.length !== length
+        ) {
+          throw new Error("Weather data must contain 14 matching days.");
+        }
+
+        for (let i = 0; i < length; i++) {
+          if (
+            !/^\d{4}-\d{2}-\d{2}$/.test(d.time[i]) ||
+            !Number.isFinite(d.precipitation_sum[i]) ||
+            d.precipitation_sum[i] < 0 ||
+            !Number.isFinite(d.temperature_2m_max[i]) ||
+            !Number.isFinite(d.temperature_2m_min[i])
+          ) {
+            throw new Error("Weather data contains invalid values.");
+          }
+        }
+
+        return d;
+      }
+
+      async function loadWeather() {
+        document.getElementById("today").textContent =
+          "Today: " + formatDate(todayInCentral()) + " · Redwood County, MN";
+
+        try {
+          // ME: Gets the weather data from the weather API
+          const response = await fetch(API);
+
+          if (!response.ok) throw new Error("API request failed.");
+
+          const data = await response.json();
+          weather = validate(data);
+
+          document.getElementById("status").textContent =
+            "Live forecast · Retrieved " +
+            new Date().toLocaleTimeString("en-US", {
+              timeZone: TIME_ZONE,
+              hour: "numeric",
+              minute: "2-digit",
+            }) +
+            " Central Time";
+
+          draw();
+        } catch (error) {
+          try {
+            const response = await fetch("./weather.json");
+
+            if (!response.ok) throw new Error("Fallback file unavailable.");
+
+            const data = await response.json();
+            weather = validate(data);
+
+            const first = weather.time[0];
+            const last = weather.time[weather.time.length - 1];
+            const age = Math.max(
+              0,
+              Math.floor(
+                (Date.parse(todayInCentral() + "T12:00:00Z") -
+                  Date.parse(DOWNLOAD_DATE + "T12:00:00Z")) /
+                  86400000,
+              ),
+            );
+
+            document.getElementById("status").textContent =
+              "Stored fallback data · Downloaded November 12, 2026";
+
+            document.getElementById("warning").hidden = false;
+            document.getElementById("warning").textContent =
+              `Live weather unavailable. Showing potentially stale data. ` +
+              `Stored forecast: ${formatDate(first)} – ${formatDate(last)}. ` +
+              `Download date: November 12, 2026 (${age} days old).`;
+
+            draw();
+          } catch (fallbackError) {
+            document.getElementById("verdict").textContent =
+              "Forecast unavailable.";
+            document.getElementById("detail").textContent =
+              "Neither live weather nor stored weather data could be loaded. " +
+              "Check your connection and try again.";
+            document.getElementById("status").textContent =
+              "Unable to load weather data.";
+            document.getElementById("warning").hidden = false;
+            document.getElementById("warning").textContent =
+              "No forecast is being displayed. No sample data was substituted.";
+          }
+        }
+      }
+
+      // ME: Uses the weather data to count rain delay days and update the chart
+      function draw() {
+        if (!weather) return;
+
+        const limit = Number(slider.value);
+        const d = weather;
+
+        document.getElementById("tval").textContent = limit.toFixed(2) + " in";
+
+        const bad = d.precipitation_sum.map((p) => p > limit);
+        const delays = bad.filter(Boolean).length;
+        const good = d.time.length - delays;
+
+        const chart = document.getElementById("chart");
+
+        chart.innerHTML =
+          d.precipitation_sum
+            .map(
+              (p, i) => `
+          <div class="col" title="${d.time[i]}: ${p.toFixed(3)} in · Low: ${d.temperature_2m_min[i]}°F · High: ${d.temperature_2m_max[i]}°F">
+            <div class="bar ${bad[i] ? "over" : ""}"
+              style="height:${Math.max(2, Math.min(p / CHART_TOP, 1) * 100)}%">
+            </div>
+          </div>
+        `,
+            )
+            .join("") +
+          `<div class="line" style="bottom:${Math.min(limit / CHART_TOP, 1) * 100}%"></div>`;
+
+        document.getElementById("labels").innerHTML = d.time
+          .map(
+            (day) => `
+          <div>${formatDate(day)}</div>
+        `,
+          )
+          .join("");
+
+        document.getElementById("verdict").textContent =
+          delays === 0
+            ? "Favorable delivery weather expected."
+            : delays <= 2
+              ? "Mostly favorable, with some potential delays."
+              : "Expect several potential rain delays.";
+
+        document.getElementById("detail").textContent =
+          `${good} of 14 days are at or below the rainfall threshold. ` +
+          `${delays} ${delays === 1 ? "day exceeds" : "days exceed"} it.`;
+
+        const delayDates = d.time.filter((day, i) => bad[i]);
+
+        document.getElementById("delays").textContent =
+          delays === 0
+            ? "No days currently exceed the selected threshold."
+            : "Potential delay dates: " + delayDates.map(formatDate).join(", ");
+      }
+
+      slider.addEventListener("input", draw);
+      loadWeather();
+    </script>
+
+  </body>
+</html>
+
+```
+
+## Issues Caught and Prompted to Fix
+
+I caught some issues from the last prompt output, so I prompted again. See below.
+
+### Next Prompt (12-03-2026)
+
+Amazing! A few issues, you need to fix! There is no "contact" button like I had before. The text says there is, but there isnt in the main index.html. Second, capabilities is all of us! We each will have a capability! So capabilities should be a page showing all for of ours (get them from the team.json):
+
+```
+
+{
+"name": "Minnesota Corn & Soybean Storage",
+"tagline": "Grain storage for harvested corn and soybeans in Minnesota's agricultural supply chain.",
+"link": "Deliver",
+"chain": "A",
+"about": "Minnesota Corn & Soybean Storage is a student-run firm in the OPMT 375 Supply Lab. We provide storage space for harvested corn and soybeans within Minnesota's agricultural supply chain. We hold grain until it is ready to move to buyers or to another step in the chain, such as a processing facility.",
+"members": [
+{
+"name": "Aidan D.",
+"github": "aidan-labs",
+"role": "systems lead",
+"pillar": "Plan",
+"capability": [
+{
+"title": "Storage allocation planning",
+"url": "students/aidan/capability/"
+}
+]
+},
+{ "name": "Amr M.", "github": "AmrMo1717", "role": "operations lead" },
+{
+"name": "Jonathan L.",
+"github": "notjahnny",
+"role": "finance lead",
+"pillar": "Deliver and Return",
+"capability": [
+{
+"title": "Grain Release and Lot Traceability",
+"url": "students/jonathan/capability/"
+}
+]
+},
+{
+"name": "Pwanori W.",
+"github": "Reyno005",
+"role": "planning & customer lead",
+"pillar": "Source",
+"capability": [
+{
+"title": "Digital Grain Receiving and Scheduling",
+"url": "students/pwanori/capability/"
+}
+]
+}
+],
+"how_to_order": "Click \"Contact us\" below to open a new issue on this repository's GitHub page (you'll need a free GitHub account). Include the crop (corn or soybeans), quantity in bushels, the date the grain will arrive, the date you need it released, and where it should go next. We will reply in the same issue."
+}
+
+```
+
+as right now it is just linking to mine! You did it right on the home page, adding all capabilities there, but then I guess we can get rid of the "capability" navigation tab, or fix it to show the same table we show on the home page? It's just inconsistent/redundant
+
+### Next Prompt (12-03-2026)
+
+Amazing! I did all of that! Now revise the other students capability pages!
+
+```
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Grain Release and Lot Traceability | MCSS</title>
+    <link rel="stylesheet" href="../../../style.css" />
+  </head>
+  <body>
+    <main class="wrap">
+      <header>
+        <nav aria-label="Project navigation">
+          <a href="../../../">MCSS storefront</a> ·
+          <a href="../../../dashboard/">SCOR dashboard</a>
+        </nav>
+        <p class="eyebrow">Deliver and Return</p>
+        <h1>Grain Release and Lot Traceability</h1>
+        <p class="tagline">
+          If you flag a soybean shipment, our goal is to identify the grain lots
+          that went into it within two minutes in a mock recall.
+        </p>
+      </header>
+
+      <section>
+        <h2>How grain release supports a trace</h2>
+        <p>
+          When MCSS releases your grain, staff link the outbound shipment ID to
+          the contributing grain receipts and bin transfers in a shared digital
+          log. If you or your processor flags a load, staff can look up the
+          shipment ID and see which recorded lots went into it.
+        </p>
+        <p>
+          Our Return metric, <strong>Time to Trace a Grain Lot</strong>,
+          measures the minutes from receiving a flagged shipment ID to
+          identifying the contributing lots. Staff can then check which other
+          shipments may contain grain from those same lots.
+        </p>
+      </section>
+
+      <section>
+        <h2>Trace time and real-world evidence</h2>
+        <p>
+          MCSS has proposed a <strong>two-minute target</strong> for a mock
+          recall. The dashboard leaves the incumbent baseline blank because
+          Farmward Cooperative’s trace time is unverified.
+        </p>
+        <p>
+          Walmart worked with IBM to pilot a digital traceability system.
+          Walmart reported that tracing sliced mangoes back to their source farm
+          took <strong>6 days, 18 hours, and 26 minutes</strong> using its
+          previous process and <strong>2.2 seconds</strong> in the pilot. The
+          dashboard records that company-reported result as
+          <strong>0.0367 minutes</strong>.
+          <a
+            href="https://stock.walmart.com/_assets/_0975b8e1d03a1919ffa8a9548857512b/walmart/db/951/9698/file/WMT-2018-GRR-Summary-for-digital.pdf#page=39"
+          >
+            Walmart 2018 Global Responsibility Report Summary, page 39
+          </a>
+        </p>
+      </section>
+
+      <section>
+        <h2>Keeping the records accurate</h2>
+        <p>
+          A blended load can contain grain from several receipts. A missing bin
+          transfer can leave a trace incomplete, so staff would verify that
+          every contributing lot is linked before closing the shipment record
+          and test those links in mock recalls.
+        </p>
+      </section>
+
+      <section>
+        <h2>Minnesota soybean production</h2>
+        <p>
+          Historical production gives MCSS a planning signal for grain-handling
+          workload, staffing, and release readiness.
+          <a href="../">Explore the Minnesota soybean production data</a>.
+        </p>
+      </section>
+    </main>
+
+  </body>
+</html>
+
+```
+
+
+```
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Digital Grain Receiving and Scheduling | MCSS</title>
+    <link rel="stylesheet" href="../../../style.css" />
+  </head>
+  <body>
+    <main class="wrap">
+      <header>
+        <nav aria-label="Project navigation">
+          <a href="../../../">MCSS storefront</a> ·
+          <a href="../../../dashboard/">SCOR dashboard</a>
+        </nav>
+        <p class="eyebrow">SOURCE · Digital Grain Receiving</p>
+        <h1>Digital Grain Receiving and Scheduling</h1>
+        <p class="tagline">
+          Receive, weigh, grade, and unload farmers' grain within 15 minutes of
+          arrival through digital scheduling and automated grain receiving
+          systems.
+        </p>
+      </header>
+
+      <section>
+        <h2>The capability</h2>
+        <p>
+          Minnesota Corn &amp; Soybean Storage can improve grain receiving by
+          combining digital appointments, truck arrival information, grade data,
+          quantity estimates, and available receiving capacity. The process is
+          designed to keep each arriving truck moving while staff verify the
+          grain and record the transaction.
+        </p>
+      </section>
+
+      <section>
+        <h2>How it works</h2>
+        <p>
+          Before arrival, a customer schedules a delivery and provides the crop,
+          estimated bushels, arrival window, and destination information. At the
+          elevator, automated weighing and quality checks can capture the truck,
+          quantity, and grade while staff direct the vehicle to an appropriate
+          receiving line or unloading location.
+        </p>
+        <p>
+          An AI agent could use arrival times, quantities, grain quality, and
+          current receiving capacity to recommend an appointment order, identify
+          possible conflicts, and alert staff before congestion develops. Human
+          staff would remain responsible for final decisions and safety.
+        </p>
+      </section>
+
+      <section>
+        <h2>Performance goal</h2>
+        <p>
+          The proposed target is to complete receiving, weighing, grading, and
+          unloading <strong>within 15 minutes of arrival</strong>. This is a
+          proposed operating target rather than a measured result.
+        </p>
+        <p>
+          Success would mean less truck queuing, better use of receiving
+          capacity, faster turnaround for farmers, and accurate records for
+          storage planning.
+        </p>
+      </section>
+
+      <section>
+        <h2>The main constraint: data accuracy</h2>
+        <p>
+          The capability depends on accurate delivery volumes, truck arrival
+          data, grain quality information, and available capacity. Incorrect or
+          outdated information could cause an AI agent to overschedule
+          deliveries and create longer queues than manual scheduling.
+        </p>
+        <p>
+          MCSS would manage this risk by validating high-impact records,
+          confirming capacity before approving appointments, allowing staff to
+          override the schedule, and updating arrival and facility information
+          in real time.
+        </p>
+      </section>
+
+      <section>
+        <h2>Supporting data</h2>
+        <p>
+          Minnesota corn production data provides a planning signal for possible
+          delivery volume, but it does not predict individual truck arrivals or
+          facility-level demand.
+          <a href="../">Explore Pwanori's Minnesota organic corn harvest page</a
+          >.
+        </p>
+      </section>
+
+      <section>
+        <h2>Source document</h2>
+        <p>
+          <a href="../capability.md">Read the original capability statement</a>.
+        </p>
+      </section>
+    </main>
+
+  </body>
+</html>
+
+```
+
+### Next Prompt (12-03-2026)
+
+And now both of their data pages!
+
+```
+
+<!doctype html>
+<!-- Data source: https://quickstats.nass.usda.gov/results/B71D223A-77F9-3919-84E2-D624D3E2FF9A
+Downloaded: November 19, 2026. Saved annual records: minnesota_soybean_production.csv -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>MCSS | Soybean Production & Delivery Planning</title>
+    <style>
+      :root {
+        font-family:
+          system-ui,
+          -apple-system,
+          Segoe UI,
+          sans-serif;
+        color: #172c25;
+        background: #f3f6f2;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+      }
+      header {
+        background: #163e31;
+        color: white;
+        padding: 30px max(22px, calc((100vw - 1060px) / 2));
+      }
+      header p {
+        color: #c8e0d2;
+        margin: 7px 0 0;
+      }
+      main {
+        max-width: 1060px;
+        margin: 28px auto;
+        padding: 0 20px;
+      }
+      .panel {
+        background: white;
+        border: 1px solid #d9e4db;
+        border-radius: 14px;
+        padding: 24px;
+        margin-bottom: 18px;
+        box-shadow: 0 2px 8px #1235;
+      }
+      .eyebrow {
+        font-size: 12px;
+        text-transform: uppercase;
+        letter-spacing: 1.4px;
+        color: #5b7c68;
+        font-weight: 700;
+      }
+      h1 {
+        margin: 0;
+        font-size: 30px;
+      }
+      h2 {
+        margin: 5px 0 15px;
+        font-size: 21px;
+      }
+      .controls {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      select {
+        border: 1px solid #b9cfc1;
+        border-radius: 8px;
+        padding: 10px;
+        font-size: 15px;
+        background: white;
+      }
+      .metrics {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 14px;
+      }
+      .metric {
+        background: #eaf3ed;
+        border-radius: 10px;
+        padding: 18px;
+      }
+      .metric strong {
+        display: block;
+        font-size: 27px;
+        margin-top: 6px;
+      }
+      .metric span {
+        font-size: 13px;
+        color: #476354;
+      }
+      .chart-wrap {
+        overflow-x: auto;
+      }
+      svg {
+        display: block;
+        width: 100%;
+        min-width: 560px;
+        height: auto;
+      }
+      .note {
+        font-size: 13px;
+        color: #587061;
+        line-height: 1.6;
+      }
+      footer {
+        margin: 22px 0 36px;
+        color: #557061;
+        font-size: 13px;
+      }
+      a {
+        color: #166344;
+      }
+      button {
+        border: 1px solid #b5cfc0;
+        background: white;
+        padding: 10px 14px;
+        border-radius: 8px;
+        cursor: pointer;
+      }
+      @media (max-width: 650px) {
+        .metrics {
+          grid-template-columns: 1fr;
+        }
+        h1 {
+          font-size: 25px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="eyebrow" style="color: #b6d8c1">
+        Minnesota Corn & Soybean Storage
+      </div>
+      <h1>Soybean Production & Delivery Planning</h1>
+      <p>Historical Minnesota soybean production | USDA NASS | 2015–2025</p>
+    </header>
+    <main>
+      <section class="panel">
+        <div class="eyebrow">Decision question</div>
+        <h2>
+          How can historical soybean production inform MCSS grain-handling and
+          delivery planning?
+        </h2>
+        <p>
+          Compare annual statewide production to understand how harvest volumes
+          fluctuate. Production is a planning indicator, <strong>not</strong> a
+          direct measure of shipments, storage demand, or pickup schedules.
+        </p>
+      </section>
+      <section class="panel">
+        <div class="controls">
+          <label for="year"><strong>Inspect year:</strong></label
+          ><select id="year" aria-label="Choose production year"></select
+          ><button id="all">Show latest year</button>
+        </div>
+      </section>
+      <section class="metrics" aria-live="polite">
+        <div class="metric">
+          <span>Selected-year production</span><strong id="selected">—</strong
+          ><span>million bushels</span>
+        </div>
+        <div class="metric">
+          <span>Change from previous year</span><strong id="change">—</strong
+          ><span>year over year</span>
+        </div>
+        <div class="metric">
+          <span>2015–2025 average</span><strong id="average">—</strong
+          ><span>million bushels annually</span>
+        </div>
+      </section>
+      <section class="panel">
+        <div class="eyebrow">Annual production</div>
+        <h2>Minnesota soybean production by year</h2>
+        <div class="chart-wrap">
+          <svg
+            id="chart"
+            viewBox="0 0 960 390"
+            role="img"
+            aria-label="Bar chart of annual Minnesota soybean production from 2015 to 2025"
+          ></svg>
+        </div>
+        <p class="note">
+          Bar heights represent annual production in millions of bushels.
+          Highlighted bar = selected year. Data: USDA NASS, annual observations
+          (Period = YEAR).
+        </p>
+      </section>
+      <section class="panel">
+        <div class="eyebrow">Business interpretation</div>
+        <h2>What this means for MCSS</h2>
+        <p id="insight"></p>
+        <p class="note">
+          MCSS stores farmers' grain and prepares it for release; it does not
+          own the grain or arrange transportation. Statewide production can
+          inform broad capacity discussions, but operational delivery decisions
+          require facility-level inventory, farmer release requests, and pickup
+          records.
+        </p>
+      </section>
+      <section class="panel">
+        <div class="eyebrow">Data transparency</div>
+        <h2>Where the numbers come from</h2>
+        <p>
+          Source:
+          <a
+            href="https://quickstats.nass.usda.gov/results/B71D223A-77F9-3919-84E2-D624D3E2FF9A"
+            target="_blank"
+            rel="noopener"
+            >USDA NASS Quick Stats — Minnesota soybean production</a
+          >. Downloaded November 19, 2026. Original data includes forecasts;
+          this page uses only annual <code>YEAR</code> records.
+        </p>
+        <p>
+          Stored copy:
+          <a href="minnesota_soybean_production.csv" download
+            >minnesota_soybean_production.csv</a
+          >
+          in the same project folder. The dashboard loads this saved CSV
+          directly from the project folder, without contacting USDA. Open the
+          page through GitHub Pages or a local web server.
+        </p>
+      </section>
+      <footer>
+        MCSS student supply-chain analysis • Historical production does not
+        establish actual transportation delays or storage utilization.
+      </footer>
+    </main>
+    <script>
+      // ME: My webpage retrieves soybean production data from the CSV file saved in my GitHub folder (Getting the data).
+      // ME: The production array temporarily stores the soybean production data in the browser while the webpage is running (Holding the data).
+      let production = [];
+      const select = document.getElementById("year");
+      async function loadData() {
+        const response = await fetch("./minnesota_soybean_production.csv");
+        if (!response.ok) throw new Error("CSV could not be loaded");
+        const csv = await response.text();
+        const [header, ...rows] = csv.trim().split(/\r?\n/);
+        if (header.trim() !== "Year,State,Commodity,Period,Production_Bushels")
+          throw new Error("Unexpected CSV columns");
+        production = rows
+          .map((row) => {
+            const [year, state, commodity, period, bushels] = row.split(",");
+            return { year: Number(year), bushels: Number(bushels), period };
+          })
+          .filter((row) => row.period === "YEAR")
+          .sort((a, b) => a.year - b.year);
+        if (
+          !production.length ||
+          production.some(
+            (r) => !Number.isFinite(r.year) || !Number.isFinite(r.bushels),
+          )
+        )
+          throw new Error("Invalid production data");
+        production.forEach((d) => {
+          const option = document.createElement("option");
+          option.value = d.year;
+          option.textContent = d.year;
+          select.append(option);
+        });
+        const latest = String(production[production.length - 1].year);
+        select.value = latest;
+        select.addEventListener("change", render);
+        document.getElementById("all").addEventListener("click", () => {
+          select.value = latest;
+          render();
+        });
+        render();
+      }
+      const svg = document.getElementById("chart");
+      const NS = "http://www.w3.org/2000/svg";
+      function add(tag, attrs, text) {
+        const e = document.createElementNS(NS, tag);
+        Object.entries(attrs).forEach(([k, v]) => e.setAttribute(k, v));
+        if (text !== undefined) e.textContent = text;
+        svg.append(e);
+        return e;
+      }
+      // ME: When a user selects a year, the render function uses the stored data to calculate the annual percentage change, calculate the historical average, and update the bar chart (Using the data).
+      function render() {
+        const year = Number(select.value),
+          i = production.findIndex((d) => d.year === year),
+          d = production[i],
+          prev = production[i - 1],
+          million = d.bushels / 1e6,
+          avg =
+            production.reduce((s, r) => s + r.bushels, 0) /
+            production.length /
+            1e6;
+        document.getElementById("selected").textContent = million.toFixed(2);
+        document.getElementById("average").textContent = avg.toFixed(2);
+        let change = null;
+        if (prev) {
+          change = ((d.bushels - prev.bushels) / prev.bushels) * 100;
+          document.getElementById("change").textContent =
+            (change >= 0 ? "+" : "") + change.toFixed(1) + "%";
+        } else document.getElementById("change").textContent = "N/A";
+        svg.replaceChildren();
+        const left = 66,
+          top = 20,
+          bottom = 326,
+          right = 936,
+          max = 450;
+        for (let t = 0; t <= 400; t += 100) {
+          const y = bottom - (t / max) * (bottom - top);
+          add("line", {
+            x1: left,
+            y1: y,
+            x2: right,
+            y2: y,
+            stroke: "#dbe6dd",
+            "stroke-width": 1,
+          });
+          add(
+            "text",
+            {
+              x: 56,
+              y: y + 5,
+              "text-anchor": "end",
+              "font-size": 14,
+              fill: "#5a7161",
+            },
+            String(t),
+          );
+        }
+        add(
+          "text",
+          { x: 20, y: 16, "font-size": 13, fill: "#5a7161" },
+          "Million bushels",
+        );
+        const step = (right - left) / production.length;
+        production.forEach((r, j) => {
+          const h = (r.bushels / 1e6 / max) * (bottom - top),
+            x = left + j * step + 12;
+          add("rect", {
+            x,
+            y: bottom - h,
+            width: step - 24,
+            height: h,
+            rx: 4,
+            fill: r.year === year ? "#18825c" : "#a9cdb7",
+          });
+          add(
+            "text",
+            {
+              x: x + (step - 24) / 2,
+              y: bottom + 25,
+              "text-anchor": "middle",
+              "font-size": 14,
+              fill: "#375344",
+            },
+            String(r.year),
+          );
+        });
+        let sentence = `In ${year}, Minnesota produced ${million.toFixed(2)} million bushels of soybeans.`;
+        if (change !== null)
+          sentence += ` That was ${Math.abs(change).toFixed(1)}% ${change >= 0 ? "higher" : "lower"} than ${year - 1}.`;
+        sentence +=
+          " MCSS can use this statewide trend to discuss possible changes in grain-handling workload, but it must check local customer demand and actual pickup records before setting staffing or delivery schedules.";
+        document.getElementById("insight").textContent = sentence;
+      }
+      loadData().catch((error) => {
+        document.getElementById("insight").textContent =
+          "Unable to load the saved CSV. Check the file name and open this page through GitHub Pages or a local server.";
+        console.error(error);
+      });
+    </script>
+  </body>
+</html>
+
+```
+
+
+```
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Minnesota Organic Corn Harvest Planning</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        background: #f3f7f0;
+        color: #24372a;
+      }
+      header {
+        background: #245b39;
+        color: white;
+        padding: 35px 20px;
+        text-align: center;
+      }
+      main {
+        max-width: 950px;
+        margin: 25px auto;
+        padding: 0 15px;
+      }
+      section {
+        background: white;
+        padding: 25px;
+        border-radius: 12px;
+        margin-bottom: 20px;
+        box-shadow: 0 2px 8px #00000012;
+      }
+      h2 {
+        color: #245b39;
+      }
+      select {
+        padding: 10px;
+        border-radius: 6px;
+        font-size: 16px;
+      }
+      .number {
+        font-size: 32px;
+        font-weight: bold;
+        color: #245b39;
+      }
+      canvas {
+        width: 100%;
+        max-height: 400px;
+      }
+      footer {
+        text-align: center;
+        padding: 20px;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Minnesota Organic Corn Harvest Planning</h1>
+      <p>USDA Production Data & Supply Chain Decisions</p>
+    </header>
+
+    <main>
+      <section>
+        <h2>Our Decision Question</h2>
+        <p>
+          How has organic corn production changed in Minnesota, and how can
+          grain elevators use this information to plan storage and
+          transportation capacity?
+        </p>
+      </section>
+
+      <section>
+        <h2>Explore Production by Year</h2>
+        <label for="year">Select a year:</label>
+        <select id="year"></select>
+
+        <h3>Reported Organic Corn Production</h3>
+        <div class="number" id="production"></div>
+        <p id="category"></p>
+      </section>
+
+      <section>
+        <h2>Production Trends</h2>
+        <canvas id="cornChart"></canvas>
+        <p>Choose a year above to highlight its production on the chart.</p>
+      </section>
+
+      <section>
+        <h2>What Does This Mean for Supply Chains?</h2>
+        <p>
+          Changes in corn production can affect grain elevator storage
+          requirements, truck scheduling, and transportation capacity.
+        </p>
+        <p>
+          Grain elevators can use historical production trends as one input when
+          planning future operations. However, statewide organic production
+          alone cannot predict demand at an individual elevator.
+        </p>
+      </section>
+
+      <section>
+        <h2>Data Source and Limitations</h2>
+        <p>
+          Source: USDA National Agricultural Statistics Service (NASS), Quick
+          Stats.
+        </p>
+        <p>
+          The dataset reports Minnesota organic grain corn production in
+          bushels. It contains selected years from 2008 through 2025, not every
+          year.
+        </p>
+        <p>
+          The 2008 and 2014 figures combine USDA-certified and exempt organic
+          production. Other displayed years represent USDA-certified production.
+          Values marked (D) were withheld and are excluded. These category
+          differences limit direct comparisons.
+        </p>
+        <a
+          href="https://quickstats.nass.usda.gov/"
+          target="_blank"
+          rel="noopener"
+        >
+          Visit USDA NASS Quick Stats
+        </a>
+      </section>
+    </main>
+
+    <footer>Harvest to Screen | Minnesota Agriculture</footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+      // Source: USDA NASS Quick Stats.
+      // Original dataset: CORN website.xlsx.
+      // Data is stored below as an array of JavaScript objects.
+      // Each object has a year, production value in bushels,
+      // and the organic certification category.
+      // Withheld (D) values are not included.
+      // Combined certified-and-exempt totals are not double counted.
+
+      // ME: The corn production data comes into my website
+      // from the corn-data.json file saved in my GitHub folder.
+      // This is a copy of the USDA NASS data I downloaded.
+
+      let cornData = [];
+
+      // ME: This array keeps the corn production information
+      // in memory while someone is using my website.
+
+      const selector = document.getElementById("year");
+      const production = document.getElementById("production");
+      const category = document.getElementById("category");
+
+      cornData.forEach((item) => {
+        const option = document.createElement("option");
+        option.value = item.year;
+        option.textContent = item.year;
+        selector.appendChild(option);
+      });
+
+      const chart = new Chart(document.getElementById("cornChart"), {
+        type: "bar",
+        data: {
+          labels: cornData.map((item) => item.year),
+          datasets: [
+            {
+              label: "Production (bushels)",
+              data: cornData.map((item) => item.bushels),
+              backgroundColor: cornData.map(() => "#8cbb83"),
+            },
+          ],
+        },
+        options: {
+          responsive: true,
+          plugins: {
+            legend: { display: true },
+          },
+          scales: {
+            y: {
+              beginAtZero: true,
+              title: {
+                display: true,
+                text: "Bushels",
+              },
+            },
+          },
+        },
+      });
+
+      function updateWebsite() {
+        const selectedYear = Number(selector.value);
+        const item = cornData.find((d) => d.year === selectedYear);
+
+        production.textContent = item.bushels.toLocaleString() + " bushels";
+
+        category.textContent = "Organic status: " + item.type;
+
+        chart.data.datasets[0].backgroundColor = cornData.map((d) =>
+          d.year === selectedYear ? "#245b39" : "#8cbb83",
+        );
+
+        chart.update();
+      }
+
+      // ME: This part loads my saved corn data from the JSON file.
+      // The file is stored in the same GitHub folder as my website.
+
+      fetch("./corn-data.json")
+        .then((response) => {
+          if (!response.ok) {
+            throw new Error("Could not load corn data");
+          }
+          return response.json();
+        })
+        .then((data) => {
+          // ME: The data is kept in the cornData array
+          // while the website is running.
+          cornData = data;
+
+          // Add the available years to the dropdown.
+          selector.innerHTML = "";
+
+          cornData.forEach((item) => {
+            const option = document.createElement("option");
+            option.value = item.year;
+            option.textContent = item.year;
+            selector.appendChild(option);
+          });
+
+          // ME: This updates the chart using the stored data.
+          // It also lets users compare production by year.
+          chart.data.labels = cornData.map((item) => item.year);
+          chart.data.datasets[0].data = cornData.map((item) => item.bushels);
+
+          selector.value = "2025";
+          updateWebsite();
+
+          selector.addEventListener("change", updateWebsite);
+        })
+        .catch((error) => {
+          console.error("Error loading corn data:", error);
+          production.textContent = "Unable to load corn data.";
+        });
+    </script>
+
+  </body>
+</html>
+```
+
+### Next Prompt (12-03-2026)
+
+Great! Let's do Amr's data page too!
+
+```
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>MCSS | Minnesota Corn Production</title>
+    <!-- Source: USDA NASS, Minnesota Ag News – 2023 Corn County Estimates.
+       https://www.nass.usda.gov/Statistics_by_State/Minnesota/Publications/County_Estimates/2024/MN-CtyEst-Corn-02-24.pdf
+       Report published February 23, 2024. Data file downloaded November 17, 2026. -->
+    <style>
+      :root {
+        color-scheme: light;
+        --ink: #171b18;
+        --muted: #68736b;
+        --line: #e3e8e3;
+        --paper: #fff;
+        --soft: #f5f8f5;
+        --green: #26734a;
+        --green2: #dcefe2;
+        --amber: #a46718;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #f7f9f7;
+        color: var(--ink);
+        font:
+          15px/1.5 system-ui,
+          -apple-system,
+          Segoe UI,
+          sans-serif;
+      }
+      main {
+        max-width: 1050px;
+        margin: 0 auto;
+        padding: 36px 22px 52px;
+      }
+      .eyebrow {
+        font-size: 12px;
+        letter-spacing: 0.12em;
+        font-weight: 700;
+        color: var(--green);
+        text-transform: uppercase;
+        margin: 0 0 9px;
+      }
+      h1 {
+        font-size: clamp(27px, 4vw, 40px);
+        line-height: 1.12;
+        margin: 0 0 12px;
+        letter-spacing: -0.035em;
+      }
+      .intro {
+        max-width: 760px;
+        color: var(--muted);
+        margin: 0;
+      }
+      .sourcebar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 18px;
+        margin-top: 18px;
+        font-size: 12px;
+        color: var(--muted);
+      }
+      a {
+        color: var(--green);
+      }
+      .panel {
+        background: var(--paper);
+        border: 1px solid var(--line);
+        border-radius: 13px;
+        padding: 20px;
+        margin-top: 20px;
+        box-shadow: 0 2px 8px #152d1810;
+      }
+      .filters {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+      }
+      .field label {
+        display: block;
+        font-size: 12px;
+        font-weight: 700;
+        color: var(--muted);
+        margin-bottom: 6px;
+      }
+      select {
+        width: 100%;
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 10px;
+        font: inherit;
+        color: var(--ink);
+      }
+      .metrics {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+      }
+      .metric {
+        background: var(--soft);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 15px;
+      }
+      .metric span {
+        display: block;
+        color: var(--muted);
+        font-size: 12px;
+      }
+      .metric strong {
+        display: block;
+        font-size: clamp(20px, 3vw, 27px);
+        letter-spacing: -0.03em;
+        margin-top: 3px;
+      }
+      h2 {
+        font-size: 18px;
+        margin: 0 0 4px;
+      }
+      .sub {
+        font-size: 13px;
+        color: var(--muted);
+        margin: 0 0 17px;
+      }
+      .chart {
+        display: grid;
+        gap: 10px;
+      }
+      .barrow {
+        display: grid;
+        grid-template-columns: 125px 1fr 105px;
+        gap: 10px;
+        align-items: center;
+        font-size: 13px;
+      }
+      .county {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .track {
+        height: 13px;
+        border-radius: 20px;
+        background: #edf1ed;
+        overflow: hidden;
+      }
+      .bar {
+        height: 100%;
+        border-radius: 20px;
+        background: var(--green);
+      }
+      .value {
+        text-align: right;
+        font-variant-numeric: tabular-nums;
+        color: #3d4941;
+      }
+      .callout {
+        border-left: 3px solid var(--green);
+        background: var(--soft);
+        padding: 12px 14px;
+        border-radius: 0 8px 8px 0;
+        color: #405047;
+        font-size: 13px;
+        margin-top: 17px;
+      }
+      .tablewrap {
+        overflow-x: auto;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        font-size: 13px;
+      }
+      th,
+      td {
+        padding: 10px 9px;
+        border-bottom: 1px solid var(--line);
+        text-align: left;
+        white-space: nowrap;
+      }
+      th {
+        color: var(--muted);
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+      }
+      td.num {
+        text-align: right;
+        font-variant-numeric: tabular-nums;
+      }
+      .status {
+        font-size: 12px;
+        color: var(--muted);
+        margin-top: 13px;
+      }
+      .warning {
+        color: var(--amber);
+      }
+      .hidden {
+        display: none;
+      }
+      .foot {
+        font-size: 12px;
+        color: var(--muted);
+        margin-top: 20px;
+      }
+      @media (max-width: 650px) {
+        main {
+          padding: 26px 14px 40px;
+        }
+        .filters,
+        .metrics {
+          grid-template-columns: 1fr;
+        }
+        .barrow {
+          grid-template-columns: 95px 1fr 86px;
+          gap: 7px;
+          font-size: 12px;
+        }
+        .panel {
+          padding: 15px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <p class="eyebrow">
+        Minnesota Corn &amp; Soybean Storage · Operations intelligence
+      </p>
+      <h1>
+        Which Minnesota counties should MCSS evaluate first for corn storage?
+      </h1>
+      <p class="intro">
+        Compare published county-level corn-for-grain production to identify
+        areas that may merit further storage-location research. Production is
+        one demand signal, not a complete site-selection decision.
+      </p>
+      <div class="sourcebar">
+        <span>USDA NASS · Minnesota county estimates</span
+        ><span>Crop years: 2022–2023</span
+        ><span>Stored data snapshot: November 17, 2026</span>
+      </div>
+
+      <section class="panel">
+        <div class="filters">
+          <div class="field">
+            <label for="year">Crop year</label
+            ><select id="year">
+              <option value="2023">2023</option>
+              <option value="2022">2022</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="county">County</label
+            ><select id="county">
+              <option value="all">All counties (ranked)</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="metrics">
+          <div class="metric">
+            <span>Top published county</span><strong id="topCounty">—</strong>
+          </div>
+          <div class="metric">
+            <span>Production in top county</span
+            ><strong id="topValue">—</strong>
+          </div>
+          <div class="metric">
+            <span>Counties with published estimates</span
+            ><strong id="countyCount">—</strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2 id="chartTitle">Top counties by corn production</h2>
+        <p class="sub">
+          County production, bushels. Select a county above to isolate its
+          value.
+        </p>
+        <div id="chart" class="chart" aria-live="polite"></div>
+        <p id="interpretation" class="callout"></p>
+        <p id="status" class="status">Loading stored USDA data…</p>
+        <p id="error" class="status warning hidden"></p>
+      </section>
+
+      <section class="panel">
+        <h2>County data</h2>
+        <p class="sub">
+          Only counties with a published individual estimate are ranked. No
+          county-specific estimate is shown where USDA used a dash; the report
+          footnote explains these entries may be grouped under “Other counties”
+          or represent zero.
+        </p>
+        <div class="tablewrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Rank</th>
+                <th>County</th>
+                <th>USDA district</th>
+                <th style="text-align: right">Production (bushels)</th>
+              </tr>
+            </thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+      </section>
+      <p class="foot">
+        Source:
+        <a
+          href="https://www.nass.usda.gov/Statistics_by_State/Minnesota/Publications/County_Estimates/2024/MN-CtyEst-Corn-02-24.pdf"
+          target="_blank"
+          rel="noreferrer"
+          >USDA NASS, 2023 Corn County Estimates (published February 23,
+          2024)</a
+        >. “Other counties” and Minnesota totals are aggregates, not individual
+        counties, and are excluded. This dashboard does not include soybeans,
+        facility capacity, freight costs, customer commitments, or current
+        inventories.
+      </p>
+    </main>
+    <script>
+      const DATA_FILE = "./corn-production.json";
+      const number = new Intl.NumberFormat("en-US");
+      let productionData = null;
+
+      // ME: This is where the page brings in the saved USDA data file from this folder.
+      async function loadData() {
+        try {
+          const response = await fetch(DATA_FILE);
+          if (!response.ok)
+            throw new Error(
+              `Could not load corn-production.json (${response.status}).`,
+            );
+          const incoming = await response.json();
+          if (
+            !incoming ||
+            !Array.isArray(incoming.records) ||
+            incoming.records.length === 0
+          ) {
+            throw new Error(
+              "The saved data file is missing its county records.",
+            );
+          }
+          for (const record of incoming.records) {
+            if (
+              typeof record.county !== "string" ||
+              !record.county ||
+              typeof record.district !== "string" ||
+              ![record.production_2022, record.production_2023].every(
+                (v) => v === null || (Number.isFinite(v) && v >= 0),
+              )
+            ) {
+              throw new Error(
+                "The data file contains an invalid county record.",
+              );
+            }
+          }
+          // ME: The downloaded JSON is kept here in memory while the webpage is open.
+          productionData = incoming;
+          populateCountyFilter();
+          render();
+          document.getElementById("status").textContent =
+            `Loaded ${incoming.records.length} county records from the stored USDA snapshot (downloaded ${incoming.downloaded_on}).`;
+        } catch (error) {
+          document.getElementById("status").textContent =
+            "The saved data could not be loaded.";
+          document.getElementById("error").textContent =
+            `${error.message} When testing locally, run this folder through VS Code Live Server or another local web server; browsers often block JSON fetches from file:// pages.`;
+          document.getElementById("error").classList.remove("hidden");
+        }
+      }
+
+      function populateCountyFilter() {
+        const select = document.getElementById("county");
+        const names = productionData.records
+          .map((r) => r.county)
+          .sort((a, b) => a.localeCompare(b));
+        select.innerHTML =
+          '<option value="all">All counties (ranked)</option>' +
+          names
+            .map(
+              (name) =>
+                `<option value="${escapeHtml(name)}">${escapeHtml(name)}</option>`,
+            )
+            .join("");
+      }
+
+      function escapeHtml(value) {
+        return value.replace(
+          /[&<>"']/g,
+          (c) =>
+            ({
+              "&": "&amp;",
+              "<": "&lt;",
+              ">": "&gt;",
+              '"': "&quot;",
+              "'": "&#39;",
+            })[c],
+        );
+      }
+
+      // ME: This function changes the view by filtering to the selected year/county, sorting values, and drawing the chart and table.
+      function render() {
+        if (!productionData) return;
+        const year = document.getElementById("year").value;
+        const selectedCounty = document.getElementById("county").value;
+        const field = `production_${year}`;
+        const allPublished = productionData.records
+          .filter((record) => record[field] !== null)
+          .sort((a, b) => b[field] - a[field]);
+        const visible =
+          selectedCounty === "all"
+            ? allPublished
+            : allPublished.filter((record) => record.county === selectedCounty);
+        const top = allPublished[0];
+
+        document.getElementById("topCounty").textContent = top
+          ? top.county
+          : "—";
+        document.getElementById("topValue").textContent = top
+          ? `${(top[field] / 1e6).toFixed(2)}M`
+          : "—";
+        document.getElementById("countyCount").textContent =
+          `${allPublished.length} / ${productionData.records.length}`;
+        document.getElementById("chartTitle").textContent =
+          selectedCounty === "all"
+            ? `Top 12 counties · ${year}`
+            : `${selectedCounty} · ${year}`;
+
+        const chartRecords =
+          selectedCounty === "all" ? visible.slice(0, 12) : visible;
+        const max = Math.max(1, ...chartRecords.map((r) => r[field]));
+        const chart = document.getElementById("chart");
+        chart.innerHTML = chartRecords.length
+          ? chartRecords
+              .map(
+                (record) => `
+      <div class="barrow">
+        <span class="county" title="${escapeHtml(record.county)}">${escapeHtml(record.county)}</span>
+        <div class="track"><div class="bar" style="width:${((record[field] / max) * 100).toFixed(1)}%"></div></div>
+        <span class="value">${number.format(record[field])}</span>
+      </div>`,
+              )
+              .join("")
+          : '<p class="status">No published estimate for this county in the selected year.</p>';
+
+        const tableRows =
+          selectedCounty === "all"
+            ? visible
+            : productionData.records.filter((r) => r.county === selectedCounty);
+        document.getElementById("rows").innerHTML = tableRows
+          .map((record) => {
+            const rank =
+              allPublished.findIndex((r) => r.county === record.county) + 1;
+            const value =
+              record[field] === null
+                ? "No individual estimate"
+                : number.format(record[field]);
+            return `<tr><td>${record[field] === null ? "—" : rank}</td><td>${escapeHtml(record.county)}</td><td>${escapeHtml(record.district)}</td><td class="num">${value}</td></tr>`;
+          })
+          .join("");
+
+        if (selectedCounty === "all" && top) {
+          document.getElementById("interpretation").textContent =
+            `${top.county} had the highest published corn-for-grain production in ${year}, at ${number.format(top[field])} bushels. Consider it a candidate for further evaluation; also compare storage capacity, road/rail access, competing elevators, farmer demand, and transportation costs before making a location decision.`;
+        } else if (visible[0]) {
+          const record = visible[0];
+          document.getElementById("interpretation").textContent =
+            `${record.county} reported ${number.format(record[field])} bushels of corn for grain in ${year}. This production figure is a useful demand indicator, not a measure of grain available to MCSS or a guarantee of storage demand.`;
+        } else {
+          document.getElementById("interpretation").textContent =
+            `${selectedCounty} has no individual county estimate shown for ${year}. The USDA footnote says dash-marked entries may be grouped under “Other counties” or may represent zero; this page does not assume zero.`;
+        }
+      }
+
+      document.getElementById("year").addEventListener("change", render);
+      document.getElementById("county").addEventListener("change", render);
+      loadData();
+    </script>
+  </body>
+</html>
+
+```
