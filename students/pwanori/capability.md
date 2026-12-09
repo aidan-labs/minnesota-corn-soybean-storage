@@ -11,3 +11,6 @@ The system improves the flow of goods and information by capturing grain quantit
 ## The New Constraint
 
 One major constraint would be data accuracy because if the AI agent receives incorrect information about delivery volumes or available capacity, it could overschedule deliveries and create even longer waiting times.
+## Buyer Objection and Switching Risk
+
+A major concern for farmers would be whether our firm can maintain the 15-minute receiving time during peak harvest season. Sunrise Cooperative provides evidence that reducing truck transit time is possible. However, our 15-minute target is not guaranteed because performance depends on harvest demand, data accuracy, and available capacity. Our firm would reduce switching risks by providing onboarding support and allowing farmers to test the scheduling system before fully transitioning.
