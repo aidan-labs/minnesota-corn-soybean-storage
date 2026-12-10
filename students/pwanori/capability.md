@@ -8,11 +8,11 @@ Our firm aims to receive, weigh, grade and unload farmers' grain within 15 minut
 
 Our metric is Order Fulfillment Cycle Time (RS.1.1), using truck transit time as the measure.
 
-| Performance | Hours | Minutes |
-|---|---:|---:|
-| Incumbent | 0.4167 | 25 |
-| Our projected value | 0.1667 | 10 |
-| Our target | 0.25 | 15 |
+| Performance         |  Hours | Minutes |
+| ------------------- | -----: | ------: |
+| Incumbent           | 0.4167 |      25 |
+| Our projected value | 0.1667 |      10 |
+| Our target          |   0.25 |      15 |
 
 Our projected performance represents a potential 60% reduction in truck transit time, allowing farmers to return to harvesting sooner.
 

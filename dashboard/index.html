@@ -283,22 +283,22 @@
           </article>
         `;
       } // End of Aidan's renderPLAN function
-         
-  // RETURN metric display
-  // ME (Jonathan L.): Uses the shared CSV data to display
-  // the historical benchmark, projected performance, and target.
 
-function renderRETURN(metric) {
-  const unit = escapeHTML(metric.unit || "");
-  const sourceURL = metric.source_url || "";
+      // RETURN metric display
+      // ME (Jonathan L.): Uses the shared CSV data to display
+      // the historical benchmark, projected performance, and target.
 
-  const sourceLink = /^https?:\/\//i.test(sourceURL)
-    ? `<a class="source-link"
+      function renderRETURN(metric) {
+        const unit = escapeHTML(metric.unit || "");
+        const sourceURL = metric.source_url || "";
+
+        const sourceLink = /^https?:\/\//i.test(sourceURL)
+          ? `<a class="source-link"
          href="${escapeHTML(sourceURL)}"
          rel="noopener noreferrer">View source</a>`
-    : `<span class="source-date">Source not provided</span>`;
+          : `<span class="source-date">Source not provided</span>`;
 
-  return `
+        return `
     <article class="card">
       <div class="row">
         <div>
@@ -308,9 +308,7 @@ function renderRETURN(metric) {
           <div class="metric-meta">
             ${escapeHTML(metric.owner || "")}
             ${
-              metric.real_company
-                ? " · " + escapeHTML(metric.real_company)
-                : ""
+              metric.real_company ? " · " + escapeHTML(metric.real_company) : ""
             }
           </div>
         </div>
@@ -378,7 +376,7 @@ function renderRETURN(metric) {
       </p>
     </article>
   `;
-} // End of Jonathan's renderRETURN function
+      } // End of Jonathan's renderRETURN function
 
       // Fallback card for pillars that don't have their own display yet
       function renderGeneric(metric, pillar) {
@@ -415,19 +413,18 @@ function renderRETURN(metric) {
       }
 
       function getStatus(metric) {
-
-      // ME (Jonathan L.): My RETURN performance is projected,
-      // not an operationally validated result.
+        // ME (Jonathan L.): My RETURN performance is projected,
+        // not an operationally validated result.
         if (
           (metric.pillar || "").trim().toUpperCase() === "RETURN" &&
           (metric.owner || "").trim() === "Jonathan L."
         ) {
-        return {
-          className: "",
+          return {
+            className: "",
             label: "Pending validation",
-        };
-      }
-        
+          };
+        }
+
         if (!isValidNumber(metric.our_value) || !isValidNumber(metric.target)) {
           return {
             className: "",
