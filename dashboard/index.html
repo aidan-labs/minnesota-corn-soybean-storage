@@ -282,7 +282,103 @@
             </p>
           </article>
         `;
-      }
+      } // End of Aidan's renderPLAN function
+         
+  // RETURN metric display
+  // ME (Jonathan L.): Uses the shared CSV data to display
+  // the historical benchmark, projected performance, and target.
+
+function renderRETURN(metric) {
+  const unit = escapeHTML(metric.unit || "");
+  const sourceURL = metric.source_url || "";
+
+  const sourceLink = /^https?:\/\//i.test(sourceURL)
+    ? `<a class="source-link"
+         href="${escapeHTML(sourceURL)}"
+         rel="noopener noreferrer">View source</a>`
+    : `<span class="source-date">Source not provided</span>`;
+
+  return `
+    <article class="card">
+      <div class="row">
+        <div>
+          <div class="metric-title">
+            ${escapeHTML(metric.metric || "Untitled metric")}
+          </div>
+          <div class="metric-meta">
+            ${escapeHTML(metric.owner || "")}
+            ${
+              metric.real_company
+                ? " · " + escapeHTML(metric.real_company)
+                : ""
+            }
+          </div>
+        </div>
+
+        <span class="pillar">RETURN</span>
+      </div>
+
+      <div class="values">
+        <div class="value">
+          <div class="value-label">Historical Benchmark</div>
+          <div class="value-number">
+            ${formatNumber(metric.incumbent_value)}
+            <span class="value-unit">${unit}</span>
+          </div>
+        </div>
+
+        <div class="value">
+          <div class="value-label">MCSS Projected</div>
+          <div class="value-number">
+            ${formatNumber(metric.our_value)}
+            <span class="value-unit">${unit}</span>
+          </div>
+        </div>
+
+        <div class="value target">
+          <div class="value-label">MCSS Target</div>
+          <div class="value-number">
+            ${formatNumber(metric.target)}
+            <span class="value-unit">${unit}</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="metric-footer">
+        <div>
+          <span class="status">
+            Pending validation
+          </span>
+          <span class="improvement">
+            · Proposed performance target
+          </span>
+        </div>
+
+        <div>
+          ${sourceLink}
+          ${
+            metric.as_of
+              ? `<span class="source-date">
+                  · ${escapeHTML(metric.as_of)}
+                </span>`
+              : ""
+          }
+        </div>
+      </div>
+
+      <p class="vendor-note">
+        <strong>Benchmark limitation:</strong>
+        Farmers Cooperative Co.'s historical benchmark
+        measures a broader mock recall process. The MCSS
+        two-minute target focuses on identifying and verifying
+        potentially contributing grain lots. Differences in
+        research period and traceability scope limit direct
+        comparison. MCSS projected performance has not yet
+        been operationally validated.
+      </p>
+    </article>
+  `;
+} // End of Jonathan's renderRETURN function
 
       // Fallback card for pillars that don't have their own display yet
       function renderGeneric(metric, pillar) {
@@ -313,12 +409,25 @@
         // else if (pillar === "SOURCE") return renderSOURCE(metric);
         // else if (pillar === "MAKE") return renderMAKE(metric);
         // else if (pillar === "DELIVER") return renderDELIVER(metric);
-        // else if (pillar === "RETURN") return renderRETURN(metric);
+        else if (pillar === "RETURN") return renderRETURN(metric);
 
         return renderGeneric(metric, pillar);
       }
 
       function getStatus(metric) {
+
+      // ME (Jonathan L.): My RETURN performance is projected,
+      // not an operationally validated result.
+        if (
+          (metric.pillar || "").trim().toUpperCase() === "RETURN" &&
+          (metric.owner || "").trim() === "Jonathan L."
+        ) {
+        return {
+          className: "",
+            label: "Pending validation",
+        };
+      }
+        
         if (!isValidNumber(metric.our_value) || !isValidNumber(metric.target)) {
           return {
             className: "",
