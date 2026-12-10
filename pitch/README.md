@@ -18,4 +18,4 @@ MHP has to decide where to store two million tons of grain and oilseeds, weighin
 A plan is only as good as its data, so before every delivery date a planner rechecks the assignment. If something changed, we contact you before the grain arrives.
 
 Handoff:
-That's the plan. Next, Jonathan will show how we release your grain and trace every lot.
+That's the Plan. Next, Jonathan will show Delivery and Return on how we release your grain and trace every lot.
