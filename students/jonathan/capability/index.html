@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="en">
   <head>
@@ -29,9 +30,9 @@
         <nav class="nav" aria-label="Primary">
           <a href="../../../" rel="noopener noreferrer">Home</a>
           <a href="../../../dashboard/" rel="noopener noreferrer">Dashboard</a>
-          <a href="../../../capabilities/" rel="noopener noreferrer"
-            >Capabilities</a
-          >
+          <a href="../../../capabilities/" rel="noopener noreferrer">
+            Capabilities
+          </a>
         </nav>
       </div>
     </header>
@@ -55,9 +56,10 @@
           <p><span class="eyebrow">Deliver and Return</span></p>
           <h1>Grain Release and Lot Traceability</h1>
           <p class="lead">
-            Our goal is to identify the grain lots contributing to a flagged
-            soybean shipment within two minutes, helping farmers and processors
-            respond faster to quality concerns.
+            Our goal is to identify and verify potentially contributing grain
+            lots within two minutes of receiving a flagged soybean shipment ID,
+            helping farmers and processors respond faster and more confidently
+            to quality concerns.
           </p>
         </header>
 
@@ -70,15 +72,18 @@
           <p>
             This capability improves the flow of information and goods by
             digitally recording grain lot IDs, grain receipts, bin transfers,
-            and outbound shipment IDs. An AI agent could retrieve these
-            records, identify contributing grain lots, and flag inconsistencies
-            when a shipment is reported. Employees would verify the results
-            before making decisions regarding grain releases or rejected shipments.
+            and outbound shipment IDs. Our proposed AI-assisted system will
+            retrieve these records, identify potentially contributing grain
+            lots, and flag inconsistencies when a shipment is reported.
+            Employees will verify the results before making decisions regarding
+            grain releases or rejected shipments.
           </p>
           <p>
             Our Return metric, <strong>Time to Trace a Grain Lot</strong>,
             measures the minutes from receiving a flagged shipment ID to
-            identifying the contributing lots.
+            identifying and verifying its potentially contributing grain lots.
+            This metric focuses on traceability response time rather than
+            the completion of an entire recall.
           </p>
         </section>
 
@@ -88,18 +93,47 @@
           data-toc="Trace time and real-world evidence"
         >
           <h2>Trace time and real-world evidence</h2>
+
+          <h3>Historical grain industry benchmark</h3>
           <p>
-            MCSS has proposed a <strong>two-minute target</strong> for a mock
-            recall. The dashboard leaves the incumbent baseline blank because
-            Farmward Cooperative’s trace time is unverified.
+            Research conducted at Farmers Cooperative Co. evaluated grain
+            traceability through 41 mock recalls across 27 grain elevator
+            locations during 2006 and 2007. The study reported an average
+            mock recall duration of <strong>13.42 hours</strong>, equivalent
+            to <strong>805.2 minutes</strong>.
           </p>
+          <p>
+            MCSS uses this historical result as a proxy industry benchmark
+            because Farmward Cooperative's traceability performance is
+            not publicly verified. Farmers Cooperative's study provides
+            relevant industry context, although its broader recall process
+            and older research period limit direct comparison with our metric.
+          </p>
+          <p>
+            <a
+              href="https://www.iastatedigitalpress.com/jtmae/article/14173/galley/12937/view/#page=5"
+              rel="noopener noreferrer"
+            >
+              Laux and Hurburgh (2010), Using Quality Management Systems
+              for Food Traceability
+            </a>
+          </p>
+
+          <h3>Digital traceability evidence</h3>
           <p>
             Walmart worked with IBM to pilot a digital traceability system.
             Walmart reported that tracing sliced mangoes back to their source
             farm took <strong>6 days, 18 hours, and 26 minutes</strong> using
-            its previous process and <strong>2.2 seconds</strong> in the pilot.
-            The dashboard records that company-reported result as
-            <strong>0.0367 minutes</strong>.
+            its previous process and <strong>2.2 seconds</strong> in the pilot,
+            equivalent to <strong>0.0367 minutes</strong>.
+          </p>
+          <p>
+            This study demonstrates the potential of connected digital records
+            to accelerate product traceability. While mango traceability
+            differs from bulk grain traceability, it provides technological
+            inspiration for our proposed capability.
+          </p>
+          <p>
             <a
               href="https://stock.walmart.com/_assets/_0975b8e1d03a1919ffa8a9548857512b/walmart/db/951/9698/file/WMT-2018-GRR-Summary-for-digital.pdf#page=39"
               rel="noopener noreferrer"
@@ -107,24 +141,86 @@
               Walmart 2018 Global Responsibility Report Summary, page 39
             </a>
           </p>
+
+          <h3>Our performance target</h3>
+          <div class="callout">
+            <p>
+              MCSS proposes a <strong>two-minute traceability target</strong>
+              informed by these studies while accounting for the complexities
+              of blended grain, digital record retrieval, and employee
+              verification. This is a proposed performance target that will
+              be evaluated through timed mock recalls, not a measured or
+              guaranteed operational result.
+            </p>
+          </div>
         </section>
 
+        <!-- Buyer objection revision: address accuracy in blended grain. -->
         <section
           class="section"
           id="accuracy"
-          data-toc="Keeping the records accurate"
+          data-toc="Maintaining accuracy in blended grain"
         >
-          <h2>Keeping the records accurate</h2>
+          <h2>Maintaining accuracy in blended grain</h2>
+
+          <p>
+            <strong>
+              Can MCSS accurately identify contributing grain lots within
+              two minutes when grain from multiple suppliers is blended
+              together?
+            </strong>
+          </p>
+
+          <p>
+            MCSS recognizes that blending grain introduces additional
+            traceability challenges. An incorrectly labeled grain lot or
+            an undocumented bin transfer could result in an incomplete
+            or inaccurate trace. Our approach addresses these challenges
+            through connected digital records, standardized procedures,
+            and employee oversight.
+          </p>
+
+          <ul>
+            <li>
+              <strong>Connected grain records:</strong>
+              Link incoming grain receipts, lot IDs, storage bin assignments,
+              internal transfers, and outbound shipments.
+            </li>
+            <li>
+              <strong>Blended grain identification:</strong>
+              Identify all recorded potentially contributing lots rather
+              than assuming a single source of contamination.
+            </li>
+            <li>
+              <strong>Automated exception detection:</strong>
+              Flag missing records, undocumented transfers, and inconsistent
+              information for further investigation.
+            </li>
+            <li>
+              <strong>Employee verification:</strong>
+              Review traceability results before making decisions regarding
+              potentially affected grain.
+            </li>
+            <li>
+              <strong>Performance validation:</strong>
+              Conduct routine mock recalls to evaluate identification
+              speed, accuracy, and completeness.
+            </li>
+          </ul>
+
           <div class="callout">
             <p>
-              This system increases our dependence on accurate and complete
-              data. A blended shipment can contain grain from several receipts,
-              meaning an incorrectly labeled grain lot or an unrecorded bin
-              transfer could cause an AI agent to produce an incomplete or
-              inaccurate trace. To maintain reliable traceability, employees
-              would need to verify that every contributing lot is linked before
-              closing shipment records and regularly test the system through
-              mock recalls.
+              <strong>Accuracy before speed.</strong>
+              Our two-minute target applies to identifying and verifying
+              potentially contributing grain lots when complete and reliable
+              records are available. If inconsistencies are detected, the
+              system will escalate the issue for further investigation
+              rather than provide an unverified result.
+            </p>
+            <p>
+              Through continuous testing and improvement, MCSS aims to
+              deliver faster traceability without compromising the
+              reliability of the information our customers depend on.
             </p>
           </div>
         </section>
@@ -140,9 +236,9 @@
             grain-handling workload, staffing, and release readiness.
           </p>
           <div class="actions">
-            <a class="btn" href="../" rel="noopener noreferrer"
-              >Explore the Minnesota soybean production data</a
-            >
+            <a class="btn" href="../" rel="noopener noreferrer">
+              Explore the Minnesota soybean production data
+            </a>
           </div>
         </section>
 
