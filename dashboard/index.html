@@ -378,6 +378,103 @@
   `;
       } // End of Jonathan's renderRETURN function
 
+           // SOURCE metric display - Pwanori W.
+      function renderSOURCE(metric) {
+        const improvement = getImprovement(metric);
+        const sourceURL = metric.source_url || "";
+
+        const sourceLink = /^https?:\/\//i.test(sourceURL)
+          ? `<a class="source-link"
+               href="${escapeHTML(sourceURL)}"
+               rel="noopener noreferrer">View source</a>`
+          : `<span class="source-date">Source not provided</span>`;
+
+        const toMinutes = (value) =>
+          isValidNumber(value)
+            ? formatNumber(Number(value) * 60)
+            : "—";
+
+        return `
+          <article class="card">
+            <div class="row">
+              <div>
+                <div class="metric-title">
+                  ${escapeHTML(metric.metric)}
+                </div>
+                <div class="metric-meta">
+                  ${escapeHTML(metric.owner)}
+                  · ${escapeHTML(metric.real_company)}
+                </div>
+              </div>
+              <span class="pillar">SOURCE</span>
+            </div>
+
+            <div class="values">
+              <div class="value">
+                <div class="value-label">Sunrise Historical Benchmark</div>
+                <div class="value-number">
+                  ${toMinutes(metric.incumbent_value)}
+                  <span class="value-unit">min</span>
+                </div>
+              </div>
+
+              <div class="value">
+                <div class="value-label">MCSS Projected</div>
+                <div class="value-number">
+                  ${toMinutes(metric.our_value)}
+                  <span class="value-unit">min</span>
+                </div>
+              </div>
+
+              <div class="value target">
+                <div class="value-label">MCSS Target</div>
+                <div class="value-number">
+                  ${toMinutes(metric.target)}
+                  <span class="value-unit">min</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="metric-footer">
+              <div>
+                <span class="status">Pending validation</span>
+                ${
+                  improvement !== null
+                    ? `<span class="improvement">
+                        · ${improvement.toFixed(1)}% projected improvement
+                      </span>`
+                    : ""
+                }
+              </div>
+
+              <div>
+                ${sourceLink}
+                ${
+                  metric.as_of
+                    ? `<span class="source-date">
+                        · ${escapeHTML(metric.as_of)}
+                      </span>`
+                    : ""
+                }
+              </div>
+            </div>
+
+            <p class="vendor-note">
+              <strong>Benchmark limitation:</strong>
+              Sunrise Cooperative reported a reduction in
+              average truck transit time from 25 minutes
+              during the 2017 harvest to approximately
+              10 minutes during the 2018 harvest following
+              automation and facility improvements.
+              These are company-reported figures published
+              by Grain Journal, not an industry-wide
+              benchmark. MCSS projected performance and
+              its 15-minute target have not been
+              operationally validated.
+            </p>
+          </article>
+        `;
+      } // End of Pwanori's renderSOURCE function
       // Fallback card for pillars that don't have their own display yet
       function renderGeneric(metric, pillar) {
         return `
@@ -404,7 +501,7 @@
         if (pillar === "PLAN") {
           return renderPLAN(metric);
         }
-        // else if (pillar === "SOURCE") return renderSOURCE(metric);
+        else if (pillar === "SOURCE") return renderSOURCE(metric);
         // else if (pillar === "MAKE") return renderMAKE(metric);
         // else if (pillar === "DELIVER") return renderDELIVER(metric);
         else if (pillar === "RETURN") return renderRETURN(metric);
@@ -413,6 +510,12 @@
       }
 
       function getStatus(metric) {
+        if ((metric.pillar || "").trim().toUpperCase() === "SOURCE") {
+  return {
+    className: "",
+    label: "Pending validation",
+  };
+}
         // ME (Jonathan L.): My RETURN performance is projected,
         // not an operationally validated result.
         if (
