@@ -1,3 +1,4 @@
+
 {
   "name": "Minnesota Corn & Soybean Storage",
   "tagline": "Grain storage for harvested corn and soybeans in Minnesota's agricultural supply chain.",
@@ -17,7 +18,18 @@
         }
       ]
     },
-    { "name": "Amr M.", "github": "AmrMo1717", "role": "operations lead" },
+    {
+      "name": "Amr M.",
+      "github": "AmrMo1717",
+      "role": "operations lead",
+      "pillar": "Make",
+      "capability": [
+        {
+          "title": "Cost-Efficient Grain Storage Operations",
+          "url": "students/amr/capability/"
+        }
+      ]
+    },
     {
       "name": "Jonathan L.",
       "github": "notjahnny",
