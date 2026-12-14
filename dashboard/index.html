@@ -95,112 +95,210 @@
 
     <script src="../site.js"></script>
     <script>
-      const CSV_PATH = "./metrics.csv";
+            const CSV_PATH = "./metrics.csv";
 
-      function parseCSV(text) {
-        const rows = [];
-        let row = [];
-        let field = "";
-        let insideQuotes = false;
+            function parseCSV(text) {
+              const rows = [];
+              let row = [];
+              let field = "";
+              let insideQuotes = false;
 
-        for (let i = 0; i < text.length; i++) {
-          const char = text[i];
-          const next = text[i + 1];
+              for (let i = 0; i < text.length; i++) {
+                const char = text[i];
+                const next = text[i + 1];
 
-          if (char === '"' && insideQuotes && next === '"') {
-            field += '"';
-            i++;
-          } else if (char === '"') {
-            insideQuotes = !insideQuotes;
-          } else if (char === "," && !insideQuotes) {
-            row.push(field.trim());
-            field = "";
-          } else if ((char === "\n" || char === "\r") && !insideQuotes) {
-            if (char === "\r" && next === "\n") i++;
+                if (char === '"' && insideQuotes && next === '"') {
+                  field += '"';
+                  i++;
+                } else if (char === '"') {
+                  insideQuotes = !insideQuotes;
+                } else if (char === "," && !insideQuotes) {
+                  row.push(field.trim());
+                  field = "";
+                } else if ((char === "\n" || char === "\r") && !insideQuotes) {
+                  if (char === "\r" && next === "\n") i++;
 
-            row.push(field.trim());
+                  row.push(field.trim());
 
-            if (row.some((cell) => cell !== "")) {
-              rows.push(row);
+                  if (row.some((cell) => cell !== "")) {
+                    rows.push(row);
+                  }
+
+                  row = [];
+                  field = "";
+                } else {
+                  field += char;
+                }
+              }
+
+              row.push(field.trim());
+
+              if (row.some((cell) => cell !== "")) {
+                rows.push(row);
+              }
+
+              if (rows.length < 2) return [];
+
+              const headers = rows[0].map((header) =>
+                header.replace(/^\uFEFF/, "").trim(),
+              );
+
+              return rows.slice(1).map((values) => {
+                const record = {};
+
+                headers.forEach((header, index) => {
+                  record[header] = values[index] ?? "";
+                });
+
+                return record;
+              });
             }
 
-            row = [];
-            field = "";
-          } else {
-            field += char;
-          }
-        }
+            function escapeHTML(value) {
+              return String(value ?? "").replace(
+                /[&<>"']/g,
+                (char) =>
+                  ({
+                    "&": "&amp;",
+                    "<": "&lt;",
+                    ">": "&gt;",
+                    '"': "&quot;",
+                    "'": "&#39;",
+                  })[char],
+              );
+            }
 
-        row.push(field.trim());
+            function isValidNumber(value) {
+              return value !== "" && Number.isFinite(Number(value));
+            }
 
-        if (row.some((cell) => cell !== "")) {
-          rows.push(row);
-        }
+            function formatNumber(value) {
+              if (!isValidNumber(value)) {
+                return escapeHTML(value || "—");
+              }
 
-        if (rows.length < 2) return [];
+              const number = Number(value);
 
-        const headers = rows[0].map((header) =>
-          header.replace(/^\uFEFF/, "").trim(),
-        );
+              return Number.isInteger(number)
+                ? number.toLocaleString()
+                : number.toLocaleString(undefined, {
+                    maximumFractionDigits: 2,
+                  });
+            }
 
-        return rows.slice(1).map((values) => {
-          const record = {};
+            // PLAN metric display
+            function renderPLAN(metric) {
+              const status = getStatus(metric);
+              const improvement = getImprovement(metric);
+              const unit = escapeHTML(metric.unit || "");
+              const sourceURL = metric.source_url || "";
 
-          headers.forEach((header, index) => {
-            record[header] = values[index] ?? "";
-          });
+              const sourceLink = /^https?:\/\//i.test(sourceURL)
+                ? `<a class="source-link"
+                     href="${escapeHTML(sourceURL)}"
 
-          return record;
-        });
-      }
+                     rel="noopener noreferrer">View source</a>`
+                : `<span class="source-date">Source not provided</span>`;
 
-      function escapeHTML(value) {
-        return String(value ?? "").replace(
-          /[&<>"']/g,
-          (char) =>
-            ({
-              "&": "&amp;",
-              "<": "&lt;",
-              ">": "&gt;",
-              '"': "&quot;",
-              "'": "&#39;",
-            })[char],
-        );
-      }
+              return `
+                <article class="card">
+                  <div class="row">
+                    <div>
+                      <div class="metric-title">
+                        ${escapeHTML(metric.metric || "Untitled metric")}
+                      </div>
+                      <div class="metric-meta">
+                        ${escapeHTML(metric.owner || "")}
+                        ${
+                          metric.real_company
+                            ? " · " + escapeHTML(metric.real_company)
+                            : ""
+                        }
+                      </div>
+                    </div>
 
-      function isValidNumber(value) {
-        return value !== "" && Number.isFinite(Number(value));
-      }
+                    <span class="pillar">PLAN</span>
+                  </div>
 
-      function formatNumber(value) {
-        if (!isValidNumber(value)) {
-          return escapeHTML(value || "—");
-        }
+                  <div class="values">
+                    <div class="value">
+                      <div class="value-label">MHP Before Azure</div>
+                      <div class="value-number">
+                        ${formatNumber(metric.incumbent_value)}
+                        <span class="value-unit">${unit}</span>
+                      </div>
+                    </div>
 
-        const number = Number(value);
+                    <div class="value">
+                      <div class="value-label">MHP After Azure</div>
+                      <div class="value-number">
+                        ${formatNumber(metric.our_value)}
+                        <span class="value-unit">${unit}</span>
+                      </div>
+                    </div>
 
-        return Number.isInteger(number)
-          ? number.toLocaleString()
-          : number.toLocaleString(undefined, {
-              maximumFractionDigits: 2,
-            });
-      }
+                    <div class="value target">
+                      <div class="value-label">MCSS Target</div>
+                      <div class="value-number">
+                        ${formatNumber(metric.target)}
+                        <span class="value-unit">${unit}</span>
+                      </div>
+                    </div>
+                  </div>
 
-      // PLAN metric display
-      function renderPLAN(metric) {
-        const status = getStatus(metric);
-        const improvement = getImprovement(metric);
-        const unit = escapeHTML(metric.unit || "");
-        const sourceURL = metric.source_url || "";
+                  <div class="metric-footer">
+                    <div>
+                      <span class="status ${status.className}">
+                        ${status.label}
+                      </span>
 
-        const sourceLink = /^https?:\/\//i.test(sourceURL)
-          ? `<a class="source-link"
+                      ${
+                        improvement !== null
+                          ? `<span class="improvement">
+                              · ${improvement.toFixed(1)}% improvement over MHP baseline
+                            </span>`
+                          : ""
+                      }
+                    </div>
+
+                    <div>
+                      ${sourceLink}
+                      ${
+                        metric.as_of
+                          ? `<span class="source-date">
+                              · ${escapeHTML(metric.as_of)}
+                            </span>`
+                          : ""
+                      }
+                    </div>
+                  </div>
+
+                  <p class="vendor-note">
+                    <strong>Vendor claim:</strong> MHP's before and after figures
+                    are company-reported results published by Microsoft, the
+                    technology vendor, and have not been independently verified.
+                    The 2-hour baseline is MHP's own pre-Azure process, not an
+                    industry-wide benchmark. The MCSS target is a proposal.
+                  </p>
+                </article>
+              `;
+            } // End of Aidan's renderPLAN function
+
+            // RETURN metric display
+            // ME (Jonathan L.): Uses the shared CSV data to display
+            // the historical benchmark, projected performance, and target.
+
+            function renderRETURN(metric) {
+              const unit = escapeHTML(metric.unit || "");
+              const sourceURL = metric.source_url || "";
+
+              const sourceLink = /^https?:\/\//i.test(sourceURL)
+                ? `<a class="source-link"
                href="${escapeHTML(sourceURL)}"
-               
                rel="noopener noreferrer">View source</a>`
-          : `<span class="source-date">Source not provided</span>`;
+                : `<span class="source-date">Source not provided</span>`;
 
-        return `
+              return `
           <article class="card">
             <div class="row">
               <div>
@@ -210,299 +308,12 @@
                 <div class="metric-meta">
                   ${escapeHTML(metric.owner || "")}
                   ${
-                    metric.real_company
-                      ? " · " + escapeHTML(metric.real_company)
-                      : ""
+                    metric.real_company ? " · " + escapeHTML(metric.real_company) : ""
                   }
                 </div>
               </div>
 
-              <span class="pillar">PLAN</span>
-            </div>
-
-            <div class="values">
-              <div class="value">
-                <div class="value-label">MHP Before Azure</div>
-                <div class="value-number">
-                  ${formatNumber(metric.incumbent_value)}
-                  <span class="value-unit">${unit}</span>
-                </div>
-              </div>
-
-              <div class="value">
-                <div class="value-label">MHP After Azure</div>
-                <div class="value-number">
-                  ${formatNumber(metric.our_value)}
-                  <span class="value-unit">${unit}</span>
-                </div>
-              </div>
-
-              <div class="value target">
-                <div class="value-label">MCSS Target</div>
-                <div class="value-number">
-                  ${formatNumber(metric.target)}
-                  <span class="value-unit">${unit}</span>
-                </div>
-              </div>
-            </div>
-
-            <div class="metric-footer">
-              <div>
-                <span class="status ${status.className}">
-                  ${status.label}
-                </span>
-
-                ${
-                  improvement !== null
-                    ? `<span class="improvement">
-                        · ${improvement.toFixed(1)}% improvement over MHP baseline
-                      </span>`
-                    : ""
-                }
-              </div>
-
-              <div>
-                ${sourceLink}
-                ${
-                  metric.as_of
-                    ? `<span class="source-date">
-                        · ${escapeHTML(metric.as_of)}
-                      </span>`
-                    : ""
-                }
-              </div>
-            </div>
-
-            <p class="vendor-note">
-              <strong>Vendor claim:</strong> MHP's before and after figures
-              are company-reported results published by Microsoft, the
-              technology vendor, and have not been independently verified.
-              The 2-hour baseline is MHP's own pre-Azure process, not an
-              industry-wide benchmark. The MCSS target is a proposal.
-            </p>
-          </article>
-        `;
-      } // End of Aidan's renderPLAN function
-
-      // RETURN metric display
-      // ME (Jonathan L.): Uses the shared CSV data to display
-      // the historical benchmark, projected performance, and target.
-
-      function renderRETURN(metric) {
-        const unit = escapeHTML(metric.unit || "");
-        const sourceURL = metric.source_url || "";
-
-        const sourceLink = /^https?:\/\//i.test(sourceURL)
-          ? `<a class="source-link"
-         href="${escapeHTML(sourceURL)}"
-         rel="noopener noreferrer">View source</a>`
-          : `<span class="source-date">Source not provided</span>`;
-
-        return `
-    <article class="card">
-      <div class="row">
-        <div>
-          <div class="metric-title">
-            ${escapeHTML(metric.metric || "Untitled metric")}
-          </div>
-          <div class="metric-meta">
-            ${escapeHTML(metric.owner || "")}
-            ${
-              metric.real_company ? " · " + escapeHTML(metric.real_company) : ""
-            }
-          </div>
-        </div>
-
-        <span class="pillar">RETURN</span>
-      </div>
-
-      <div class="values">
-        <div class="value">
-          <div class="value-label">Historical Benchmark</div>
-          <div class="value-number">
-            ${formatNumber(metric.incumbent_value)}
-            <span class="value-unit">${unit}</span>
-          </div>
-        </div>
-
-        <div class="value">
-          <div class="value-label">MCSS Projected</div>
-          <div class="value-number">
-            ${formatNumber(metric.our_value)}
-            <span class="value-unit">${unit}</span>
-          </div>
-        </div>
-
-        <div class="value target">
-          <div class="value-label">MCSS Target</div>
-          <div class="value-number">
-            ${formatNumber(metric.target)}
-            <span class="value-unit">${unit}</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="metric-footer">
-        <div>
-          <span class="status">
-            Pending validation
-          </span>
-          <span class="improvement">
-            · Proposed performance target
-          </span>
-        </div>
-
-        <div>
-          ${sourceLink}
-          ${
-            metric.as_of
-              ? `<span class="source-date">
-                  · ${escapeHTML(metric.as_of)}
-                </span>`
-              : ""
-          }
-        </div>
-      </div>
-
-      <p class="vendor-note">
-        <strong>Benchmark limitation:</strong>
-        Farmers Cooperative Co.'s historical benchmark
-        measures a broader mock recall process. The MCSS
-        two-minute target focuses on identifying and verifying
-        potentially contributing grain lots. Differences in
-        research period and traceability scope limit direct
-        comparison. MCSS projected performance has not yet
-        been operationally validated.
-      </p>
-    </article>
-  `;
-      } // End of Jonathan's renderRETURN function
-
-           // SOURCE metric display - Pwanori W.
-      function renderSOURCE(metric) {
-        const improvement = getImprovement(metric);
-        const sourceURL = metric.source_url || "";
-
-        const sourceLink = /^https?:\/\//i.test(sourceURL)
-          ? `<a class="source-link"
-               href="${escapeHTML(sourceURL)}"
-               rel="noopener noreferrer">View source</a>`
-          : `<span class="source-date">Source not provided</span>`;
-
-        const toMinutes = (value) =>
-          isValidNumber(value)
-            ? formatNumber(Number(value) * 60)
-            : "—";
-
-        return `
-          <article class="card">
-            <div class="row">
-              <div>
-                <div class="metric-title">
-                  ${escapeHTML(metric.metric)}
-                </div>
-                <div class="metric-meta">
-                  ${escapeHTML(metric.owner)}
-                  · ${escapeHTML(metric.real_company)}
-                </div>
-              </div>
-              <span class="pillar">SOURCE</span>
-            </div>
-
-            <div class="values">
-              <div class="value">
-                <div class="value-label">Sunrise Historical Benchmark</div>
-                <div class="value-number">
-                  ${toMinutes(metric.incumbent_value)}
-                  <span class="value-unit">min</span>
-                </div>
-              </div>
-
-              <div class="value">
-                <div class="value-label">MCSS Projected</div>
-                <div class="value-number">
-                  ${toMinutes(metric.our_value)}
-                  <span class="value-unit">min</span>
-                </div>
-              </div>
-
-              <div class="value target">
-                <div class="value-label">MCSS Target</div>
-                <div class="value-number">
-                  ${toMinutes(metric.target)}
-                  <span class="value-unit">min</span>
-                </div>
-              </div>
-            </div>
-
-            <div class="metric-footer">
-              <div>
-                <span class="status">Pending validation</span>
-                ${
-                  improvement !== null
-                    ? `<span class="improvement">
-                        · ${improvement.toFixed(1)}% projected improvement
-                      </span>`
-                    : ""
-                }
-              </div>
-
-              <div>
-                ${sourceLink}
-                ${
-                  metric.as_of
-                    ? `<span class="source-date">
-                        · ${escapeHTML(metric.as_of)}
-                      </span>`
-                    : ""
-                }
-              </div>
-            </div>
-
-            <p class="vendor-note">
-              <strong>Benchmark limitation:</strong>
-              Sunrise Cooperative reported a reduction in
-              average truck transit time from 25 minutes
-              during the 2017 harvest to approximately
-              10 minutes during the 2018 harvest following
-              automation and facility improvements.
-              These are company-reported figures published
-              by Grain Journal, not an industry-wide
-              benchmark. MCSS projected performance and
-              its 15-minute target have not been
-              operationally validated.
-            </p>
-          </article>
-        `;
-      } // End of Pwanori's renderSOURCE function
-
-
-      // MAKE metric display - Amr M.
-      // Displays the benchmark, MCSS projection, and proposed target.
-      function renderMAKE(metric) {
-        const improvement = getImprovement(metric);
-        const unit = escapeHTML(metric.unit || "");
-        const sourceURL = metric.source_url || "";
-
-        const sourceLink = /^https?:\\/\\//i.test(sourceURL)
-          ? `<a class="source-link"
-               href="${escapeHTML(sourceURL)}"
-               rel="noopener noreferrer">View source</a>`
-          : `<span class="source-date">Source not provided</span>`;
-
-        return `
-          <article class="card">
-            <div class="row">
-              <div>
-                <div class="metric-title">
-                  ${escapeHTML(metric.metric || "Untitled metric")}
-                </div>
-                <div class="metric-meta">
-                  ${escapeHTML(metric.owner || "")}
-                  ${metric.real_company ? " · " + escapeHTML(metric.real_company) : ""}
-                </div>
-              </div>
-              <span class="pillar">MAKE</span>
+              <span class="pillar">RETURN</span>
             </div>
 
             <div class="values">
@@ -533,203 +344,392 @@
 
             <div class="metric-footer">
               <div>
-                <span class="status">Pending validation</span>
-                ${improvement !== null
-                  ? `<span class="improvement">
-                      · ${improvement.toFixed(1)}% projected cost reduction
-                    </span>`
-                  : ""}
+                <span class="status">
+                  Pending validation
+                </span>
+                <span class="improvement">
+                  · Proposed performance target
+                </span>
               </div>
+
               <div>
                 ${sourceLink}
-                ${metric.as_of
-                  ? `<span class="source-date"> · ${escapeHTML(metric.as_of)}</span>`
-                  : ""}
+                ${
+                  metric.as_of
+                    ? `<span class="source-date">
+                        · ${escapeHTML(metric.as_of)}
+                      </span>`
+                    : ""
+                }
               </div>
             </div>
 
             <p class="vendor-note">
               <strong>Benchmark limitation:</strong>
-              The Thresher Artisan Wheat source is an illustrative reference,
-              not a verified MCSS operating-cost benchmark. The incumbent,
-              projected, and target values are project planning figures.
-              MCSS projected performance has not been operationally validated.
+              Farmers Cooperative Co.'s historical benchmark
+              measures a broader mock recall process. The MCSS
+              two-minute target focuses on identifying and verifying
+              potentially contributing grain lots. Differences in
+              research period and traceability scope limit direct
+              comparison. MCSS projected performance has not yet
+              been operationally validated.
             </p>
           </article>
         `;
-      } // End of Amr's renderMAKE function
+            } // End of Jonathan's renderRETURN function
 
-      // Fallback card for pillars that don't have their own display yet
-      function renderGeneric(metric, pillar) {
-        return `
-          <article class="card">
-            <div class="row">
-              <div class="metric-title">
-                ${escapeHTML(metric.metric || "Untitled metric")}
-              </div>
-              <span class="pillar">
-                ${escapeHTML(pillar || "OTHER")}
-              </span>
-            </div>
-            <p class="message" style="margin-top: 8px">
-              A display for this pillar has not been added yet.
-            </p>
-          </article>
-        `;
-      }
+                 // SOURCE metric display - Pwanori W.
+            function renderSOURCE(metric) {
+              const improvement = getImprovement(metric);
+              const sourceURL = metric.source_url || "";
 
-      // Add additional pillar-specific functions as teammates complete them
-      function renderMetric(metric) {
-        const pillar = (metric.pillar || "").trim().toUpperCase();
+              const sourceLink = /^https?:\/\//i.test(sourceURL)
+                ? `<a class="source-link"
+                     href="${escapeHTML(sourceURL)}"
+                     rel="noopener noreferrer">View source</a>`
+                : `<span class="source-date">Source not provided</span>`;
 
-        if (pillar === "PLAN") {
-          return renderPLAN(metric);
-        }
-        else if (pillar === "SOURCE") return renderSOURCE(metric);
-        else if (pillar === "MAKE") return renderMAKE(metric);
-        // else if (pillar === "DELIVER") return renderDELIVER(metric);
-        else if (pillar === "RETURN") return renderRETURN(metric);
+              const toMinutes = (value) =>
+                isValidNumber(value)
+                  ? formatNumber(Number(value) * 60)
+                  : "—";
 
-        return renderGeneric(metric, pillar);
-      }
+              return `
+                <article class="card">
+                  <div class="row">
+                    <div>
+                      <div class="metric-title">
+                        ${escapeHTML(metric.metric)}
+                      </div>
+                      <div class="metric-meta">
+                        ${escapeHTML(metric.owner)}
+                        · ${escapeHTML(metric.real_company)}
+                      </div>
+                    </div>
+                    <span class="pillar">SOURCE</span>
+                  </div>
 
-      function getStatus(metric) {
-        if ((metric.pillar || "").trim().toUpperCase() === "SOURCE") {
-  return {
-    className: "",
-    label: "Pending validation",
-  };
-}
-        // ME (Jonathan L.): My RETURN performance is projected,
-        // not an operationally validated result.
-        if (
-          (metric.pillar || "").trim().toUpperCase() === "RETURN" &&
-          (metric.owner || "").trim() === "Jonathan L."
-        ) {
-          return {
-            className: "",
-            label: "Pending validation",
-          };
-        }
+                  <div class="values">
+                    <div class="value">
+                      <div class="value-label">Sunrise Historical Benchmark</div>
+                      <div class="value-number">
+                        ${toMinutes(metric.incumbent_value)}
+                        <span class="value-unit">min</span>
+                      </div>
+                    </div>
 
-        if (!isValidNumber(metric.our_value) || !isValidNumber(metric.target)) {
-          return {
-            className: "",
-            label: "Status unavailable",
-          };
-        }
+                    <div class="value">
+                      <div class="value-label">MCSS Projected</div>
+                      <div class="value-number">
+                        ${toMinutes(metric.our_value)}
+                        <span class="value-unit">min</span>
+                      </div>
+                    </div>
 
-        const lowerIsBetter = /time|cycle|cost|error|defect|delay|waste/i.test(
-          metric.metric || "",
-        );
+                    <div class="value target">
+                      <div class="value-label">MCSS Target</div>
+                      <div class="value-number">
+                        ${toMinutes(metric.target)}
+                        <span class="value-unit">min</span>
+                      </div>
+                    </div>
+                  </div>
 
-        const achieved = lowerIsBetter
-          ? Number(metric.our_value) <= Number(metric.target)
-          : Number(metric.our_value) >= Number(metric.target);
+                  <div class="metric-footer">
+                    <div>
+                      <span class="status">Pending validation</span>
+                      ${
+                        improvement !== null
+                          ? `<span class="improvement">
+                              · ${improvement.toFixed(1)}% projected improvement
+                            </span>`
+                          : ""
+                      }
+                    </div>
 
-        return achieved
-          ? {
-              className: "achieved",
-              label: "Target achieved",
+                    <div>
+                      ${sourceLink}
+                      ${
+                        metric.as_of
+                          ? `<span class="source-date">
+                              · ${escapeHTML(metric.as_of)}
+                            </span>`
+                          : ""
+                      }
+                    </div>
+                  </div>
+
+                  <p class="vendor-note">
+                    <strong>Benchmark limitation:</strong>
+                    Sunrise Cooperative reported a reduction in
+                    average truck transit time from 25 minutes
+                    during the 2017 harvest to approximately
+                    10 minutes during the 2018 harvest following
+                    automation and facility improvements.
+                    These are company-reported figures published
+                    by Grain Journal, not an industry-wide
+                    benchmark. MCSS projected performance and
+                    its 15-minute target have not been
+                    operationally validated.
+                  </p>
+                </article>
+              `;
+            } // End of Pwanori's renderSOURCE function
+
+
+            // MAKE metric display - Amr M.
+            // Displays the benchmark, MCSS projection, and proposed target.
+            function renderMAKE(metric) {
+              const improvement = getImprovement(metric);
+              const unit = escapeHTML(metric.unit || "");
+              const sourceURL = metric.source_url || "";
+
+              const sourceLink = /^https?:\\/\\//i.test(sourceURL)
+                ? `<a class="source-link"
+                     href="${escapeHTML(sourceURL)}"
+                     rel="noopener noreferrer">View source</a>`
+                : `<span class="source-date">Source not provided</span>`;
+
+              return `
+                <article class="card">
+                  <div class="row">
+                    <div>
+                      <div class="metric-title">
+                        ${escapeHTML(metric.metric || "Untitled metric")}
+                      </div>
+                      <div class="metric-meta">
+                        ${escapeHTML(metric.owner || "")}
+                        ${metric.real_company ? " · " + escapeHTML(metric.real_company) : ""}
+                      </div>
+                    </div>
+                    <span class="pillar">MAKE</span>
+                  </div>
+
+                  <div class="values">
+                    <div class="value">
+                      <div class="value-label">Historical Benchmark</div>
+                      <div class="value-number">
+                        ${formatNumber(metric.incumbent_value)}
+                        <span class="value-unit">${unit}</span>
+                      </div>
+                    </div>
+
+                    <div class="value">
+                      <div class="value-label">MCSS Projected</div>
+                      <div class="value-number">
+                        ${formatNumber(metric.our_value)}
+                        <span class="value-unit">${unit}</span>
+                      </div>
+                    </div>
+
+                    <div class="value target">
+                      <div class="value-label">MCSS Target</div>
+                      <div class="value-number">
+                        ${formatNumber(metric.target)}
+                        <span class="value-unit">${unit}</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="metric-footer">
+                    <div>
+                      <span class="status">Pending validation</span>
+                      ${improvement !== null
+                        ? `<span class="improvement">
+                            · ${improvement.toFixed(1)}% projected cost reduction
+                          </span>`
+                        : ""}
+                    </div>
+                    <div>
+                      ${sourceLink}
+                      ${metric.as_of
+                        ? `<span class="source-date"> · ${escapeHTML(metric.as_of)}</span>`
+                        : ""}
+                    </div>
+                  </div>
+
+                  <p class="vendor-note">
+                    <strong>Benchmark limitation:</strong>
+                    The Thresher Artisan Wheat source is an illustrative reference,
+                    not a verified MCSS operating-cost benchmark. The incumbent,
+                    projected, and target values are project planning figures.
+                    MCSS projected performance has not been operationally validated.
+                  </p>
+                </article>
+              `;
+            } // End of Amr's renderMAKE function
+
+            // Fallback card for pillars that don't have their own display yet
+            function renderGeneric(metric, pillar) {
+              return `
+                <article class="card">
+                  <div class="row">
+                    <div class="metric-title">
+                      ${escapeHTML(metric.metric || "Untitled metric")}
+                    </div>
+                    <span class="pillar">
+                      ${escapeHTML(pillar || "OTHER")}
+                    </span>
+                  </div>
+                  <p class="message" style="margin-top: 8px">
+                    A display for this pillar has not been added yet.
+                  </p>
+                </article>
+              `;
             }
-          : {
-              className: "not-achieved",
-              label: "Target not achieved",
-            };
+
+            // Add additional pillar-specific functions as teammates complete them
+            function renderMetric(metric) {
+              const pillar = (metric.pillar || "").trim().toUpperCase();
+
+              if (pillar === "PLAN") {
+                return renderPLAN(metric);
+              }
+              else if (pillar === "SOURCE") return renderSOURCE(metric);
+              else if (pillar === "MAKE") return renderMAKE(metric);
+              // else if (pillar === "DELIVER") return renderDELIVER(metric);
+              else if (pillar === "RETURN") return renderRETURN(metric);
+
+              return renderGeneric(metric, pillar);
+            }
+
+            function getStatus(metric) {
+              if ((metric.pillar || "").trim().toUpperCase() === "SOURCE") {
+        return {
+          className: "",
+          label: "Pending validation",
+        };
       }
+              // ME (Jonathan L.): My RETURN performance is projected,
+              // not an operationally validated result.
+              if (
+                (metric.pillar || "").trim().toUpperCase() === "RETURN" &&
+                (metric.owner || "").trim() === "Jonathan L."
+              ) {
+                return {
+                  className: "",
+                  label: "Pending validation",
+                };
+              }
 
-      function getImprovement(metric) {
-        if (
-          !isValidNumber(metric.incumbent_value) ||
-          !isValidNumber(metric.our_value)
-        ) {
-          return null;
-        }
+              if (!isValidNumber(metric.our_value) || !isValidNumber(metric.target)) {
+                return {
+                  className: "",
+                  label: "Status unavailable",
+                };
+              }
 
-        const baseline = Number(metric.incumbent_value);
-        const current = Number(metric.our_value);
+              const lowerIsBetter = /time|cycle|cost|error|defect|delay|waste/i.test(
+                metric.metric || "",
+              );
 
-        if (baseline === 0) return null;
+              const achieved = lowerIsBetter
+                ? Number(metric.our_value) <= Number(metric.target)
+                : Number(metric.our_value) >= Number(metric.target);
 
-        const lowerIsBetter = /time|cycle|cost|error|defect|delay|waste/i.test(
-          metric.metric || "",
-        );
+              return achieved
+                ? {
+                    className: "achieved",
+                    label: "Target achieved",
+                  }
+                : {
+                    className: "not-achieved",
+                    label: "Target not achieved",
+                  };
+            }
 
-        const result = lowerIsBetter
-          ? ((baseline - current) / Math.abs(baseline)) * 100
-          : ((current - baseline) / Math.abs(baseline)) * 100;
+            function getImprovement(metric) {
+              if (
+                !isValidNumber(metric.incumbent_value) ||
+                !isValidNumber(metric.our_value)
+              ) {
+                return null;
+              }
 
-        return Number.isFinite(result) ? result : null;
-      }
+              const baseline = Number(metric.incumbent_value);
+              const current = Number(metric.our_value);
 
-      async function loadDashboard() {
-        const container = document.getElementById("metrics");
+              if (baseline === 0) return null;
 
-        try {
-          // ME (Aidan D.): Loads all team members performance metrics from the shared CSV file
-          const response = await fetch(CSV_PATH, {
-            cache: "no-store",
-          });
+              const lowerIsBetter = /time|cycle|cost|error|defect|delay|waste/i.test(
+                metric.metric || "",
+              );
 
-          if (!response.ok) {
-            throw new Error(`Could not load metrics.csv (${response.status})`);
-          }
+              const result = lowerIsBetter
+                ? ((baseline - current) / Math.abs(baseline)) * 100
+                : ((current - baseline) / Math.abs(baseline)) * 100;
 
-          const csvText = await response.text();
-          const metrics = parseCSV(csvText);
+              return Number.isFinite(result) ? result : null;
+            }
 
-          const validMetrics = metrics.filter(
-            (metric) => metric.metric && metric.pillar,
-          );
+            async function loadDashboard() {
+              const container = document.getElementById("metrics");
 
-          const pillars = new Set(
-            validMetrics.map((metric) => metric.pillar.trim().toUpperCase()),
-          );
+              try {
+                // ME (Aidan D.): Loads all team members performance metrics from the shared CSV file
+                const response = await fetch(CSV_PATH, {
+                  cache: "no-store",
+                });
 
-          const achievedCount = validMetrics.filter(
-            (metric) => getStatus(metric).className === "achieved",
-          ).length;
+                if (!response.ok) {
+                  throw new Error(`Could not load metrics.csv (${response.status})`);
+                }
 
-          document.getElementById("metric-count").textContent =
-            validMetrics.length;
+                const csvText = await response.text();
+                const metrics = parseCSV(csvText);
 
-          document.getElementById("pillar-count").textContent = pillars.size;
+                const validMetrics = metrics.filter(
+                  (metric) => metric.metric && metric.pillar,
+                );
 
-          document.getElementById("targets-achieved").textContent =
-            `${achievedCount}/${validMetrics.length}`;
+                const pillars = new Set(
+                  validMetrics.map((metric) => metric.pillar.trim().toUpperCase()),
+                );
 
-          if (validMetrics.length === 0) {
-            container.innerHTML = `
-              <div class="card message">
-                No valid metrics found in metrics.csv.
-              </div>
-            `;
-            return;
-          }
+                const achievedCount = validMetrics.filter(
+                  (metric) => getStatus(metric).className === "achieved",
+                ).length;
 
-          // Every CSV row is rendered according to its SCOR pillar.
-          // Each is wrapped so it gets an entry in the sticky table of contents.
-          container.innerHTML = validMetrics
-            .map(
-              (metric, i) =>
-                `<div id="metric-${i}" data-toc="${escapeHTML(metric.metric)}" data-toc-level="2">${renderMetric(metric)}</div>`,
-            )
-            .join("");
-        } catch (error) {
-          console.error("Dashboard loading error:", error);
+                document.getElementById("metric-count").textContent =
+                  validMetrics.length;
 
-          container.innerHTML = `
-            <div class="card warning">
-              Unable to load dashboard data. Confirm that metrics.csv
-              is in the same folder as this page.
-            </div>
-          `;
-        } finally {
-          if (window.MCSS) window.MCSS.initToc();
-        }
-      }
+                document.getElementById("pillar-count").textContent = pillars.size;
 
-      loadDashboard();
+                document.getElementById("targets-achieved").textContent =
+                  `${achievedCount}/${validMetrics.length}`;
+
+                if (validMetrics.length === 0) {
+                  container.innerHTML = `
+                    <div class="card message">
+                      No valid metrics found in metrics.csv.
+                    </div>
+                  `;
+                  return;
+                }
+
+                // Every CSV row is rendered according to its SCOR pillar.
+                // Each is wrapped so it gets an entry in the sticky table of contents.
+                container.innerHTML = validMetrics
+                  .map(
+                    (metric, i) =>
+                      `<div id="metric-${i}" data-toc="${escapeHTML(metric.metric)}" data-toc-level="2">${renderMetric(metric)}</div>`,
+                  )
+                  .join("");
+              } catch (error) {
+                console.error("Dashboard loading error:", error);
+
+                container.innerHTML = `
+                  <div class="card warning">
+                    Unable to load dashboard data. Confirm that metrics.csv
+                    is in the same folder as this page.
+                  </div>
+                `;
+              } finally {
+                if (window.MCSS) window.MCSS.initToc();
+              }
+            }
+
+            loadDashboard();
     </script>
   </body>
 </html>
