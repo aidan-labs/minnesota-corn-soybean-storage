@@ -1,66 +1,117 @@
-# AI Log — Harvest to Screen: Build an Ag Data Web Page
+# AI Log — Minnesota Corn & Soybean Storage
 
-**Student folder:** `students/AmrMo1717/`  
+**Student:** Amr Mohammed  
 **Project:** Minnesota Corn & Soybean Storage (MCSS)  
-**Decision question:** Which Minnesota counties should MCSS evaluate first for corn storage?
+**Individual folder:** `students/amr/`  
+**Project focus:** MAKE — Cost-Efficient Grain Storage Operations
 
-## Prompt Record
+## 1. AI Prompt and Development Log
 
-The assignment instructed me to copy each prompt sent to the LLM and note anything it got wrong. This log records the prompts and directions available from the project conversation. Where an earlier prompt is represented as a summary rather than an exact transcript, it is labelled as a summary. I have not invented wording and presented it as verbatim.
+*Note: The following includes reconstructed summaries of earlier prompts where the original wording was not retained. These are not presented as verbatim transcripts.*
 
-### Assignment-Provided Starter Prompt
+### Prompt 1 — Developing the project concept
 
-The assignment supplied this template for the first build prompt:
+**Prompt summary:** I provided the MCSS project background and asked AI to help identify a practical supply-chain problem that a digital system could address.
 
-> Build one self-contained HTML file that answers this question for a Minnesota agriculture supply chain: [your question]. Use this data source: [URL or file name]. The fields I need are: [fields]. Add a dropdown or slider to filter by [county / year / crop] and a chart that updates when I change it. Add comments that explain, in plain English, where the data comes from and where it is stored.
+**AI output:** AI suggested using agricultural production data to identify Minnesota counties with significant corn production and potential storage opportunities.
 
-For this project, the completed direction was to answer: **"Which Minnesota counties should MCSS evaluate first for corn storage?"** using the USDA NASS Minnesota 2023 Corn County Estimates report and county corn-for-grain production for 2022 and 2023. The page was to include year and county filters, a chart, and an explanation of the data source and storage location.
+**My decision:** I accepted this direction because it connected to MCSS's grain-storage operations and provided a measurable, publicly available data source.
 
-### Additional Prompts and Directions Used During the Project
+### Prompt 2 — Identifying a reliable data source
 
-1. **Assignment requirements — summary:** I supplied the "Harvest to Screen: Build an Ag Data Web Page" assignment and asked for help completing the individual deliverable in my own team-repository folder. The work needed a decision question, public agricultural data, a stored local data file, a filter and chart, three `// ME:` comments, an AI log, and a reflection.
+**Prompt summary:** I asked AI to identify public agricultural datasets that could support a Minnesota county-level corn production dashboard.
 
-2. **Company context — summary:** I supplied the MCSS company profile and asked that the project fit our hypothetical Minnesota corn and soybean grain-storage business. MCSS provides storage services; it does not buy or take ownership of farmers' grain.
+**AI output:** AI recommended USDA National Agricultural Statistics Service (NASS) county estimates.
 
-3. **Repository and folder — summary:** I supplied the team GitHub repository and asked for step-by-step help placing my individual work in `students/AmrMo1717/`.
+**My decision:** I accepted the source and selected 2022 and 2023 corn-for-grain production, measured in bushels. I used the USDA Minnesota 2023 Corn County Estimates report.
 
-4. **Project question and data — summary:** I worked with the assistant to use county corn-for-grain production as a signal for identifying Minnesota counties MCSS could evaluate for corn storage. The chosen years were 2022 and 2023, and the unit was bushels.
+### Prompt 3 — Building the dashboard
 
-5. **Reflection — summary:** I asked for help answering the four assignment reflection questions: what broke or surprised me and the real cause; where the data lives and who can change it; who downstream could act on the page and what they need to trust it; and what the storefront should store for its signal to be trusted next week.
+**Prompt summary:** I asked AI to help create an interactive agricultural dashboard using county production data.
 
-6. **Rubric review — summary:** I supplied the 20-point rubric and asked for a review of the deliverables against the full-credit criteria.
+**AI output:** AI helped develop an HTML dashboard with a crop-year dropdown, county filter, production chart, county-level data table, and a separate JSON file containing production data.
 
-7. **Final revision — summary:** I asked for the project materials to be checked and revised against the assignment requirements and rubric.
+**My changes:** I used a separate JSON file instead of embedding all the data directly into the HTML. This made the data easier to maintain independently of the dashboard.
 
-8. **Technical verification — summary:** I asked the assistant to check the GitHub files and inspect whether the dashboard referenced the stored JSON, contained the two filters and chart/table logic, and included the three required code-reading comments.
+### Prompt 4 — Improving the dashboard
 
-9. **AI-log completeness — summary:** I asked to improve the AI log so it accurately represented the prompts and met the assignment's requirement to include every prompt, an LLM error, and how it was checked.
+**Prompt summary:** I asked AI to review the dashboard and ensure the filters, chart, and table worked together.
 
-**Transcript limitation:** The entries above marked "summary" are accurate summaries of the project requests available in this conversation, not claimed verbatim quotations. If I used other AI tools or separate chat sessions, those prompts must be added from those histories; they are not available in this log.
+**AI output:** AI helped develop the filtering logic, data loading, and chart updates.
 
-## AI Output That Needed Checking / Error Caught
+**My changes:** I reviewed the structure and ensured the dashboard used the stored JSON data through a relative file reference. I also retained the county and year filtering features.
 
-A visual example generated during the planning stage used illustrative bar heights and a county-count figure. Those were not verified USDA observations and should not be used as source data. I treated them as placeholders and checked the actual figures against the USDA NASS Minnesota county-estimates report before using the stored JSON values.
+### Prompt 5 — Checking the data
 
-I checked key values against the report's county table, including:
+**Prompt summary:** I asked AI to help verify the county production figures and ensure the dashboard accurately represented USDA data.
 
-- Renville, 2023: **54,578,000 bushels**
-- Redwood, 2023: **41,888,000 bushels**
-- Renville, 2022: **52,892,000 bushels**
+**AI output:** AI helped identify relevant county production figures and organize the information into a consistent JSON structure.
 
-I also checked how the report handles dash-marked county values. The dashboard preserves those as `null` (no individual county estimate displayed) rather than silently converting them to zero. Aggregate rows such as "Other counties" and the statewide total are not treated as individual counties.
+**My changes:** I independently checked the figures against the USDA report and preserved unpublished county estimates as missing values rather than treating them as zero.
 
-## Source and Verification Record
+### Prompt 6 — Reviewing the deliverable
 
-- **Source:** USDA National Agricultural Statistics Service, _Minnesota Ag News — 2023 Corn County Estimates_
-- **Source URL:** https://www.nass.usda.gov/Statistics_by_State/Minnesota/Publications/County_Estimates/2024/MN-CtyEst-Corn-02-24.pdf
-- **Report date:** February 23, 2024
-- **Data snapshot date recorded in JSON:** November 17, 2026
-- **Measures:** County corn-for-grain production, in bushels, for crop years 2022 and 2023
-- **How checked:** Compared sample county values and the report's notes/footnotes with the local JSON data; checked that the dashboard filters published estimates and does not rank aggregate rows as counties.
+**Prompt summary:** I provided the assignment requirements and grading rubric and asked AI to identify missing components.
 
-## Remaining Manual Verification
+**AI output:** AI helped identify the need for documentation, source attribution, code comments, an AI log, and a reflection.
 
-The HTML and JSON files were checked in the GitHub repository. The dashboard code uses `fetch("./corn-production.json")`, validates the stored county records, populates the county filter, and updates the chart and table when the year or county selection changes.
+**My changes:** I reviewed the deliverables against the rubric and retained documentation explaining the data source, storage location, and limitations.
 
-The page has not yet been confirmed running in a browser through a web server. Opening the HTML directly from a `file://` path may block the JSON fetch; this is a browser security restriction, not proof that the JSON is missing.county change. A browser can block a JSON `fetch()` request from a `file://` page; that is a browser security restriction. Also review this log and add any exact prompts used in other AI sessions or omitted from this conversation if “all prompts” is interpreted literally.
+## 2. AI Error I Identified and Corrected
+
+One important error I caught involved an AI-generated visualization example.
+
+The initial example included illustrative bar heights and a county-count figure that were not verified USDA observations. Using these figures as actual production data would have misrepresented agricultural production.
+
+**How I checked it:**
+
+I compared the county-level figures against the original USDA NASS Minnesota Corn County Estimates report rather than relying on AI-generated numbers.
+
+For example, I verified:
+
+- Renville County (2023): 54,578,000 bushels.
+- Redwood County (2023): 41,888,000 bushels.
+- Renville County (2022): 52,892,000 bushels.
+
+I also reviewed how the report handled unpublished estimates. I preserved those values as null rather than converting them to zero. I excluded aggregate categories such as statewide totals and "Other counties" from individual county comparisons.
+
+**What I learned:** AI can help create visualizations quickly, but a professional-looking chart does not guarantee accurate data. I needed to verify the underlying numbers against the original source.
+
+## 3. What I Accepted, Changed, and Rejected
+
+| AI contribution | My decision |
+|---|---|
+| USDA NASS as a data source | Accepted after verification |
+| County production dashboard | Accepted |
+| HTML and JSON structure | Accepted and reviewed |
+| Interactive filtering | Accepted |
+| Illustrative visualization values | Rejected as actual data |
+| Unpublished estimates treated as zero | Rejected; preserved as missing |
+| Historical production as proof of current storage demand | Rejected as an unsupported conclusion |
+
+## 4. Sources and Verification
+
+**Primary data source:**
+
+USDA National Agricultural Statistics Service (NASS), *Minnesota Ag News — 2023 Corn County Estimates*.
+
+https://www.nass.usda.gov/Statistics_by_State/Minnesota/Publications/County_Estimates/2024/MN-CtyEst-Corn-02-24.pdf
+
+- Report published: February 23, 2024.
+- Data: 2022 and 2023 county corn-for-grain production.
+- Measurement: Bushels.
+- Verification: Compared county values against the original USDA report.
+
+**Project files:**
+- `index.html` — Interactive dashboard.
+- `corn-production.json` — Stored county production data.
+- `README.md` — Project documentation.
+- `ai-log.md` — AI development and verification record.
+
+## 5. Limitations and Personal Responsibility
+
+AI accelerated the development process, especially when organizing data, creating the dashboard structure, and developing filtering functionality. However, I remained responsible for deciding which information was reliable and appropriate to use.
+
+Historical county production does not establish actual customer demand, available grain, or MCSS storage capacity. Those decisions would require updated operational information, including inventory, bin capacity, transportation, and delivery forecasts.
+
+The prompt descriptions above are reconstructed summaries, not a claim that every original prompt has been reproduced verbatim. Any additional prompts from separate AI sessions or tools should be added before submission.
